@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; media-src data:"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Microlección</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 100%;
+  --ink: #162c2a;
+  --pine: #143f3a;
+  --green: #16574a;
+  --muted: #475b55;
+  --canvas: #f6f5ef;
+  --paper: #fffef9;
+  --wash: #e7eee5;
+  --lime: #dceb95;
+  --line: #aab7aa;
+  --amber: #753c13;
+  --amber-wash: #fbebd3;
+  --focus: #904100;
+  --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.54; }
+h1, h2, h3, p, figure, blockquote, dl, dd, ol, fieldset { margin: 0; }
+h1, h2, h3 { line-height: 1.16; }
+h1, h2 { text-wrap: balance; }
+h1 {
+  max-width: 21ch; margin: 0 0 .85rem; font: 600 clamp(2.25rem, 4.6vw, 4.1rem)/1.03 var(--serif);
+  letter-spacing: -.045em;
+}
+h2 { font-size: clamp(1.18rem, 2.1vw, 1.5rem); letter-spacing: -.025em; }
+h3 { font-size: 1.12rem; }
+p { max-width: 64ch; }
+button, input, textarea { font: inherit; }
+button, summary, label.choice { cursor: pointer; }
+:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button, a, summary, textarea, label { touch-action: manipulation; }
+.wrap { width: min(100%, 64rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.75rem); }
+.mast { background: var(--pine); color: var(--paper); border-top: 4px solid var(--lime); }
+.mast-inner { min-height: 3.65rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.04rem; font-weight: 700; }
+.mark { width: 1.3rem; height: 1.5rem; border: 2px solid var(--lime); border-radius: .1rem; position: relative; flex: none; }
+.mark::before, .mark::after { content: ""; position: absolute; left: .18rem; height: 2px; background: var(--lime); }
+.mark::before { top: .35rem; width: .65rem; }
+.mark::after { top: .7rem; width: .43rem; }
+.duration { color: var(--lime); font-variant-numeric: tabular-nums; font-size: .92rem; white-space: nowrap; }
+#lesson { padding-block: clamp(1rem, 3vw, 2.1rem) 1.15rem; }
+.meta, .progress, .actions, .bottom, .options, .panel-labels { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.meta { justify-content: space-between; gap: .55rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: .72rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.eyebrow { color: var(--green); font-weight: 750; font-size: .78rem; text-transform: uppercase; letter-spacing: .085em; }
+.stage-time { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.progress { font-size: .83rem; color: var(--muted); flex-wrap: nowrap; }
+.track { display: flex; align-items: center; gap: 3px; }
+.track i { display: block; width: .85rem; height: 5px; background: #c6cec3; }
+.track i.past { background: var(--green); }
+.track i.now { background: var(--pine); height: 9px; }
+.split, .split-wide { display: grid; gap: clamp(1rem, 3.2vw, 2.4rem); align-items: start; }
+.split { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.split-wide { grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); }
+.split > *, .split-wide > * { min-width: 0; }
+.flow > * + * { margin-top: .88rem; }
+.flow-tight > * + * { margin-top: .5rem; }
+.lead { font-size: clamp(1.06rem, 1.6vw, 1.18rem); line-height: 1.48; max-width: 52ch; }
+.rule-card { padding: .85rem 1rem .95rem; border-left: 4px solid var(--green); background: var(--wash); }
+.rule-card blockquote, .quote { font: 550 clamp(1.16rem, 2vw, 1.42rem)/1.32 var(--serif); }
+.rule-card .eyebrow, .report .eyebrow { display: block; margin-bottom: .38rem; }
+.receipt-mat {
+  position: relative; padding: 1.08rem clamp(1rem, 3.4vw, 2.5rem) 1.85rem; border-radius: .5rem;
+  background-color: var(--pine);
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(255,255,255,.055) 23px, rgba(255,255,255,.055) 24px);
+}
+.receipt-mat figcaption { margin-bottom: .85rem; color: #edf5db; font-size: .82rem; }
+.receipt {
+  position: relative; max-width: 22rem; margin-inline: auto; padding: 1.1rem clamp(1rem, 3vw, 1.8rem) 1rem;
+  color: var(--ink); background: var(--paper); box-shadow: 0 .38rem 0 #0f302b;
+}
+.receipt::after {
+  content: ""; position: absolute; left: 0; top: calc(100% - 1px); right: 0; height: 8px;
+  background: linear-gradient(135deg, var(--paper) 25%, transparent 26%) 0 0 / 14px 14px repeat-x,
+              linear-gradient(225deg, var(--paper) 25%, transparent 26%) 0 0 / 14px 14px repeat-x;
+}
+.receipt-title { font: 600 1.37rem/1.22 var(--serif); border-bottom: 1px dashed #74887c; padding-bottom: .75rem; }
+.receipt dl { margin-top: .72rem; }
+.amount-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.amount-line + .amount-line { margin-top: .26rem; }
+.amount-line dt { color: var(--muted); }
+.money, .money-cell, .dates li { font-variant-numeric: tabular-nums; }
+.money { font-weight: 650; white-space: nowrap; }
+.total { margin-top: .8rem !important; padding-top: .55rem; border-top: 2px solid var(--ink); }
+.total dt { color: var(--ink); font-weight: 750; }
+.total dd { font: 650 clamp(1.95rem, 4vw, 2.8rem)/1.1 var(--serif); white-space: nowrap; }
+.decision { margin-top: clamp(1.25rem, 3vw, 2rem); padding-top: 1rem; border-top: 1px solid var(--line); }
+.actions, .options { gap: .55rem; }
+.btn {
+  min-height: 46px; max-width: 100%; padding: .64rem 1rem; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--green); border-radius: .38rem; background: var(--paper); color: var(--pine);
+  font-weight: 680; line-height: 1.25; text-align: center; overflow-wrap: anywhere;
+}
+.btn:hover { background: var(--wash); }
+.btn.primary, .btn.selected { color: white; background: var(--pine); border-color: var(--pine); }
+.btn.primary:hover, .btn.selected:hover { background: #20584e; }
+.btn.branch::before { content: ""; width: .68rem; height: .68rem; border: 1.5px solid currentColor; border-radius: 50%; flex: none; margin-right: .45rem; }
+.btn.branch.selected::before { background: var(--lime); border-color: var(--lime); }
+.btn.back { background: transparent; border-color: #8a9d90; }
+.back::before { content: ""; width: .42rem; height: .42rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); margin-right: .48rem; }
+.bottom { margin-top: 1.35rem; gap: .6rem 1rem; }
+.bottom:empty { display: none; }
+.case-note { padding: .9rem 0 0 1rem; border-left: 2px solid #90a596; }
+.case-note p { font-size: .97rem; color: #334d43; }
+.panel, .report, .answer-card { min-width: 0; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); }
+.panel { overflow: clip; }
+.panel-head { background: var(--pine); padding: 1rem clamp(.85rem, 2vw, 1.25rem); color: var(--paper); }
+.panel-head .eyebrow { color: var(--lime); display: block; margin-bottom: .35rem; }
+.panel-body, .answer-card, .report { padding: clamp(.88rem, 2.3vw, 1.45rem); }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; line-height: 1.35; }
+th, td { padding: .65rem .28rem; border-bottom: 1px solid #bac5b9; text-align: right; vertical-align: middle; overflow-wrap: anywhere; }
+thead th { font-size: .81rem; color: var(--muted); font-weight: 700; }
+th:first-child { width: 42%; text-align: left; }
+tbody th { font-size: .9rem; font-weight: 700; }
+.money-cell { font-weight: 690; font-size: 1.12rem; }
+.row-detail { display: block; font-size: .8rem; color: var(--muted); font-weight: 500; }
+.cell-missing { font-size: .82rem; color: var(--muted); }
+.cell-diff { color: var(--amber); background: var(--amber-wash); text-decoration: underline double; text-underline-offset: .2em; }
+.cell-match { background: var(--wash); color: var(--green); }
+.result { padding: .76rem .9rem; border-left: 4px solid var(--green); background: var(--wash); }
+.result.pending { border-color: var(--muted); background: #eaece6; }
+.result.warn { border-color: #905016; background: var(--amber-wash); }
+.result h3, .result h2 { font-size: 1.06rem; }
+.result p { font-size: .96rem; }
+.test-facts { border-top: 1px dashed #849786; border-bottom: 1px dashed #849786; padding-block: .8rem; display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.test-facts dt { font-size: .85rem; color: var(--muted); }
+.test-facts dd { font: 650 1.9rem/1.18 var(--serif); }
+.test-facts .difference { color: var(--amber); }
+.note { color: var(--muted); font-size: .95rem; }
+.album-list { display: grid; margin: 0; }
+.album-row { display: grid; grid-template-columns: minmax(5.2rem, .9fr) minmax(0, 1.3fr); gap: .6rem; align-items: center; padding-block: .65rem; border-bottom: 1px solid var(--line); }
+.album-row dt { font-size: .9rem; font-weight: 650; }
+.dates { display: flex; gap: .35rem; list-style: none; padding: 0; }
+.dates li { flex: 1; text-align: center; padding: .32rem .1rem; border: 1px solid #9aaea1; border-radius: .22rem; color: var(--pine); background: var(--wash); font-size: 1.1rem; font-weight: 690; }
+.field-label, legend { display: block; font-size: .97rem; font-weight: 700; }
+textarea { width: 100%; min-height: 6.2rem; resize: vertical; font-size: 1rem; line-height: 1.43; color: var(--ink); background: #fff; border: 1.5px solid #748a7c; border-radius: .32rem; padding: .65rem .75rem; }
+fieldset { padding: 0; border: 0; min-width: 0; }
+legend { margin-bottom: .35rem; padding: 0; }
+.choice { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .45rem .7rem; border: 1px solid #849888; border-radius: .35rem; background: var(--paper); }
+.choice:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.choice input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; margin: 0; }
+.error { color: var(--amber); font-weight: 650; }
+.error:empty { display: none; }
+details { min-width: 0; }
+summary { min-height: 44px; padding-block: .66rem; font-weight: 650; color: var(--pine); }
+summary::marker { color: var(--green); }
+.reviews { padding-left: 1.1rem; }
+.reviews li + li { margin-top: .5rem; }
+.source { color: var(--muted); font-size: .88rem; padding-bottom: 1.15rem; }
+.source details { border-top: 1px solid var(--line); }
+.source a { display: inline-block; min-height: 44px; padding-block: .6rem; color: var(--green); overflow-wrap: anywhere; text-underline-offset: .18em; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 47rem) {
+  .split, .split-wide { grid-template-columns: minmax(0, 1fr); }
+  h1 { max-width: 25ch; }
+  .receipt-mat { max-width: 33rem; }
+}
+@media (max-width: 26rem) {
+  .wrap { padding-inline: .9rem; }
+  .meta { margin-bottom: 1.05rem; }
+  .brand { gap: .48rem; font-size: .99rem; }
+  .receipt-mat { padding: .7rem 1rem 1.2rem; }
+  .receipt-mat figcaption { margin-bottom: .5rem; }
+  .receipt { padding: .78rem 1rem .6rem; }
+  .actions > .btn, .bottom > .btn { flex: 1 1 100%; }
+  .track { display: none; }
+  .choice { flex: 1 1 auto; }
+  .money-cell { font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  .track i, .mark, .btn.branch::before { border: 1px solid CanvasText; }
+  .btn.selected { outline: 2px solid Highlight; outline-offset: -4px; }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span id="brand"></span></div>
+    <span id="time" class="duration"></span>
+  </div>
+</header>
+<main id="lesson" class="wrap" aria-labelledby="page-title"></main>
+<footer id="source" class="wrap source"></footer>
+<div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
+<noscript>Activa JavaScript para abrir la microlección.</noscript>
+<script type="application/json" id="course-data">{"schemaVersion": 1, "language": "es", "title": "Harness Engineering", "durationMinutes": 5, "durationLabel": "5 min", "capability": "Decidir si se acepta una entrega, identificar la evidencia o la regla que falta, diseñar una comprobación repetible y devolver al agente un resultado con el que pueda actuar.", "source": {"label": "Fuente del caso documentado", "title": "Harness Engineering", "author": "Ryan Lopopolo", "publisher": "OpenAI", "date": "11 de febrero de 2026", "url": "https://openai.com/index/harness-engineering/", "access": "Abrir el artículo original de OpenAI en otra pestaña"}, "ui": {"step": "Paso", "of": "de", "back": "Volver", "seconds": "s", "fictional": "Caso ficticio", "documented": "Caso documentado", "order": "Pedido", "expected": "Esperado", "observed": "Observado", "use": "Uso del cupón", "first": "Primer uso", "second": "Segundo uso", "submitted": "Entrega inicial", "repaired": "Tras el ajuste", "rule": "Regla", "restart": "Repetir desde cero", "edit": "Revisar mi nota"}, "coupon": {"order": 42, "freshOrder": 43, "start": 30, "discount": 10, "currency": "€", "rule": "El cupón debe descontar 10 € una sola vez por pedido.", "expected": [20, 20], "delivered": [20, 10], "corrected": [20, 20]}, "photos": {"name": "Álbum de fotos", "request": "Ordena las fotos por fecha.", "month": "Días de mayo del mismo año", "inputLabel": "Al cargar", "viewLabel": "En pantalla", "input": [6, 12, 3], "view": [3, 6, 12]}, "steps": [{"label": "La entrega", "seconds": 35, "title": "¿Basta con este recibo?", "lead": "Le encargaste a un agente, un programa que modifica el código de la tienda, que añadiera un cupón. Te entrega este recibo.", "ruleLabel": "Encargo de la tienda", "receipt": {"label": "Recibo adjunto", "items": "Artículos", "coupon": "Cupón", "total": "Total"}, "question": "¿Aceptarías el cambio?", "prompt": "Antes de elegir, di en una frase qué puedes concluir al ver el total.", "actions": {"accept": "Lo acepto", "hold": "Lo dejo pendiente"}}, {"label": "La comprobación", "seconds": 80, "title": "Elige dónde usar el cupón", "diagnostic": {"accept": "Un cupón que descontara cada vez también daría 20 € en el primer uso. Ese recibo admite ambas explicaciones.", "hold": "Tienes evidencia del primer descuento. Falta ver si el pedido conserva ese total al volver a usar el cupón."}, "principle": "Para probar un límite, elige una situación en la que incumplirlo cambiaría el resultado.", "caseText": "En el proyecto que describe Ryan Lopopolo, harness engineering consistió en preparar el entorno de trabajo del agente. El equipo mantuvo las instrucciones junto al código, en el repositorio. Convirtió restricciones en comprobaciones y devolvió los resultados al agente.", "labTitle": "Dos pedidos de 30 €", "labPrompt": "El 42 ya usó el cupón. El 43 está intacto. ¿En cuál lo aplicarías ahora para probar el límite?", "branches": [{"id": "repeat", "button": "Otra vez en el 42", "position": 1, "heading": "El descuento se repite", "message": "El segundo uso deja el pedido en 10 €. Debía seguir en 20 €. Cambiar de pedido solo habría probado otro primer uso."}, {"id": "fresh", "button": "En el pedido 43", "position": 0, "heading": "El límite sigue sin probarse", "message": "Los totales coinciden, pero cada pedido usó el cupón una vez. Pruébalo de nuevo en el 42 para decidir sobre el límite."}], "pendingRow": "Siguiente uso", "pendingValue": "Por ver", "next": "Preparar la devolución"}, {"label": "La devolución", "seconds": 70, "title": "¿Qué recibirá el agente?", "lead": "En la tienda ficticia guardamos la regla en el repositorio. Con cada cambio, la prueba adjunta sus resultados al informe que recibe el agente.", "reportLabel": "Informe de revisión", "caseLabel": "Caso probado", "test": "Aplicar dos veces el cupón al pedido 42 partiendo de 30 €.", "prompt": "Di la última línea del informe. ¿Qué debe corregir el agente y qué resultado le pedirías después?", "reveal": "Ya formulé mi indicación", "modelLabel": "Una indicación posible", "model": "«Corrige el segundo descuento. Repite desde 30 € en el pedido 42 y adjunta ambos totales a este informe».", "rerun": "Repetición de la prueba", "rowLabel": "Pedido 42", "question": "Con el ajuste a la vista, ¿qué decides?", "actions": {"accept": "Aceptar este caso", "hold": "Pedir otra corrección"}, "feedback": {"accept": "Con el cupón desactivado también coincidirían los dos totales, pero serían de 30 €. Los dos valores de 20 € acreditan tanto el descuento como su límite en este caso.", "hold": "Tras el ajuste, el primer uso descuenta 10 € y el segundo conserva el total. Ya puedes aceptar para esta regla. Vuelve a decidir."}, "next": "Revisar otra entrega"}, {"label": "Otra entrega", "seconds": 115, "title": "Te toca revisar el álbum", "task": "Sin mirar el ejemplo, escribe tres frases. Di qué falta para decidir, cómo lo comprobarías y qué le enviarías al agente, por qué vía y para qué.", "requestLabel": "Encargo", "noteLabel": "Tu nota de revisión", "confidence": "¿Con qué seguridad la enviarías?", "confidenceChoices": ["Con dudas", "Con confianza"], "compare": "Contrastar mi nota", "missingNote": "Escribe tu propuesta antes de contrastarla.", "missingConfidence": "Elige con qué seguridad enviarías tu nota.", "clarificationLabel": "Quien pidió el cambio aclara", "clarification": "«Quiero ver primero la foto más reciente».", "modelLabel": "Mensaje en el informe del agente", "model": "Guardé «más reciente primero» junto al código. Cargué las fotos del 6, 12 y 3. Esperaba 12, 6 y 3. Vi 3, 6 y 12. Dejo la entrega pendiente. Corrige el orden y adjunta aquí el resultado al repetir con esas fotos.", "calibration": ["¿Qué duda resuelve la aclaración? Ajusta en tu nota la indicación que ahora puedes precisar.", "¿Dónde justificaste el orden esperado? Si lo diste por hecho, incorpora la aclaración a tu nota."], "reviewTitle": "Contrasta tu decisión", "reviseLabel": "Tu nota, lista para ajustar", "exitAction": "Cambiar la regla", "exitTitle": "¿Y si cambia la regla?", "exitRule": "Ahora se pide «la foto más antigua primero». La entrada y la pantalla siguen siendo las mismas.", "exitPrompt": "Di qué esperabas, qué viste y qué dejarías en el informe. Decide para este caso.", "exitActions": {"accept": "Aceptar el orden", "hold": "Devolver el cambio"}, "exitFeedback": {"accept": "Esperabas y viste 3, 6 y 12. Deja la entrada y esa coincidencia en el informe del agente. Puedes aceptar el orden para este caso.", "hold": "Con la foto más antigua primero, esperarías 3, 6 y 12. La pantalla ya muestra ese orden. Compara ambas secuencias y vuelve a decidir."}, "retry": "Volver a decidir", "done": "Revisión terminada", "takeaway": "Para la próxima entrega, deja la regla y la prueba junto al código. Así podrás volver a comparar lo esperado con lo observado.", "reviewLabel": "Repaso opcional para después", "reviews": [{"when": "Mañana", "what": "Sin abrir la lección, reconstruye el informe del cupón. Incluye los dos usos y el resultado que pedirías tras corregir."}, {"when": "En una semana", "what": "Elige una entrega distinta. Escribe qué falta para aceptarla, cómo lo probarías y qué devolverías al agente."}], "clarificationReason": "«Por fecha» admitía ambos sentidos. Para fijar el resultado esperado hacía falta acordar qué foto iba primero."}]}</script>
+<script>
+(function () {
+  "use strict";
+  const course = JSON.parse(document.getElementById("course-data").textContent);
+  const ui = course.ui;
+  const c = course.coupon;
+  const photos = course.photos;
+  const main = document.getElementById("lesson");
+  const live = document.getElementById("announcement");
+  const initialState = {
+    page: 0, firstDecision: "", branch: "", reportOpen: false, repairedDecision: "",
+    note: "", confidence: null, transfer: "attempt", exitDecision: ""
+  };
+  const state = { ...initialState };
+
+  function el(tag, cls, value) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (value != null) node.textContent = String(value);
+    return node;
+  }
+  function box(cls, ...children) {
+    const node = el("div", cls);
+    node.append(...children);
+    return node;
+  }
+  function button(label, handler, cls) {
+    const b = el("button", "btn" + (cls ? " " + cls : ""), label);
+    b.type = "button";
+    b.addEventListener("click", handler);
+    return b;
+  }
+  function focusTarget(node, id) {
+    node.id = id;
+    node.tabIndex = -1;
+    return node;
+  }
+  function heading(value) { return focusTarget(el("h1", "", value), "page-title"); }
+  function money(value) { return String(value) + "\u00a0" + c.currency; }
+  function order(id) { return ui.order + " " + id; }
+  function label(value) { return el("span", "eyebrow", value); }
+  function actions(...buttons) { return box("actions", ...buttons); }
+  function pair(term, desc, cls) {
+    return box(cls, el("dt", "", term), el("dd", "money", desc));
+  }
+  function ruleCard(term, rule) {
+    const node = el("aside", "rule-card");
+    node.append(label(term), el("blockquote", "", rule));
+    return node;
+  }
+  function panelHead(kicker, title) {
+    return box("panel-head", label(kicker), el("h2", "", title));
+  }
+  function panel(kicker, title, ...children) {
+    const node = el("section", "panel");
+    node.append(panelHead(kicker, title), box("panel-body flow", ...children));
+    return node;
+  }
+  function result(title, message, tone) {
+    const node = el("div", "result flow-tight" + (tone ? " " + tone : ""));
+    if (title) node.append(el("h3", "", title));
+    node.append(el("p", "", message));
+    return node;
+  }
+  function goPage(index) {
+    state.page = index;
+    render("top");
+  }
+  function backButton(action) {
+    return button(ui.back, action || function () { goPage(state.page - 1); }, "back");
+  }
+  function goTransfer(part) {
+    state.transfer = part;
+    state.exitDecision = "";
+    render("top");
+  }
+  function metadata(step) {
+    const ordinal = [ui.step, state.page + 1, ui.of, course.steps.length].join(" ");
+    const track = el("span", "track");
+    track.setAttribute("aria-hidden", "true");
+    course.steps.forEach(function (_, i) {
+      track.append(el("i", i < state.page ? "past" : i === state.page ? "now" : ""));
+    });
+    return box("meta",
+      box("panel-labels", label(step.label), el("span", "stage-time", step.seconds + " " + ui.seconds)),
+      box("progress", el("span", "", ordinal), track));
+  }
+
+  function receipt(words) {
+    const fig = el("figure", "receipt-mat");
+    const cap = el("figcaption", "", ui.fictional + " · " + words.label);
+    const slip = el("div", "receipt");
+    const amounts = el("dl");
+    amounts.append(pair(words.items, money(c.start), "amount-line"),
+      pair(words.coupon, "−" + money(c.discount), "amount-line"),
+      pair(words.total, money(c.delivered[0]), "amount-line total"));
+    slip.append(el("h2", "receipt-title", order(c.order)), amounts);
+    fig.append(cap, slip);
+    return fig;
+  }
+  function start(step) {
+    const intro = box("flow", heading(step.title), el("p", "lead", step.lead),
+      ruleCard(step.ruleLabel, c.rule));
+    function commit(choice) {
+      state.firstDecision = choice;
+      goPage(1);
+    }
+    const ask = box("decision flow-tight", el("h2", "", step.question), el("p", "", step.prompt),
+      actions(button(step.actions.accept, function () { commit("accept"); }),
+        button(step.actions.hold, function () { commit("hold"); })));
+    main.append(box("split", intro, receipt(step.receipt)), ask);
+  }
+
+  function moneyTable(caption, headers) {
+    const table = el("table");
+    table.append(el("caption", "sr", caption));
+    const head = table.createTHead();
+    const row = head.insertRow();
+    headers.forEach(function (name) {
+      const cell = el("th", "", name);
+      cell.scope = "col";
+      row.append(cell);
+    });
+    table.createTBody();
+    return table;
+  }
+  function addRow(table, name, detail, values, classes) {
+    const row = table.tBodies[0].insertRow();
+    const title = el("th", "", name);
+    title.scope = "row";
+    if (detail) title.append(el("span", "row-detail", detail));
+    row.append(title);
+    values.forEach(function (value, i) {
+      const numeric = typeof value === "number";
+      const style = (numeric ? "money-cell" : "cell-missing") + " " + (classes[i] || "");
+      row.append(el("td", style.trim(), numeric ? money(value) : value));
+    });
+  }
+  function experiment(step) {
+    const text = box("flow", heading(step.title), el("p", "lead", step.diagnostic[state.firstDecision]),
+      el("p", "", step.principle));
+    const caseNote = el("aside", "case-note flow-tight");
+    caseNote.append(label(ui.documented), el("p", "", step.caseText));
+    text.append(caseNote);
+    const controls = actions();
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", step.labTitle);
+    const table = moneyTable(step.labTitle, [ui.use, ui.expected, ui.observed]);
+    addRow(table, order(c.order), ui.first, [c.expected[0], c.delivered[0]], []);
+    const current = step.branches.find(function (item) { return item.id === state.branch; });
+    step.branches.forEach(function (item) {
+      const chosen = item.id === state.branch;
+      const b = button(item.button, function () {
+        state.branch = item.id;
+        render("branch-" + item.id);
+        live.textContent = item.heading + ". " + item.message;
+      }, "branch" + (chosen ? " selected" : ""));
+      b.id = "branch-" + item.id;
+      b.setAttribute("aria-pressed", String(chosen));
+      controls.append(b);
+    });
+    const lab = panel(ui.fictional, step.labTitle, el("p", "", step.labPrompt), controls, table);
+    const body = lab.lastElementChild;
+    if (current) {
+      const i = current.position;
+      const same = current.id === "repeat";
+      addRow(table, order(same ? c.order : c.freshOrder), same ? ui.second : ui.first,
+        [c.expected[i], c.delivered[i]], ["", same ? "cell-diff" : "cell-match"]);
+      body.append(result(current.heading, current.message, same ? "warn" : "pending"));
+    } else {
+      addRow(table, step.pendingRow, "", [step.pendingValue, step.pendingValue], []);
+    }
+    const bottom = box("bottom", backButton());
+    if (current && current.id === "repeat") {
+      bottom.append(button(step.next, function () { goPage(2); }, "primary"));
+    }
+    main.append(box("split-wide", text, lab), bottom);
+  }
+
+  function report(step) {
+    const brief = box("flow", heading(step.title), el("p", "lead", step.lead));
+    if (!state.reportOpen) {
+      const facts = el("dl", "test-facts");
+      facts.append(pair(ui.expected, money(c.expected[1]), ""),
+        pair(ui.observed, money(c.delivered[1]), "difference"));
+      const prompt = el("p", "", step.prompt);
+      const open = button(step.reveal, function () {
+        state.reportOpen = true;
+        render("top");
+      }, "primary");
+      const draft = panel(ui.fictional, step.reportLabel,
+        box("flow-tight", label(step.caseLabel), el("p", "", step.test)), facts, prompt, open);
+      main.append(box("split", brief, draft), box("bottom", backButton()));
+      return;
+    }
+    brief.append(box("report flow-tight", label(step.modelLabel), el("blockquote", "quote", step.model)));
+    const table = moneyTable(step.rerun, [step.rowLabel, ui.first, ui.second]);
+    addRow(table, ui.rule, "", c.expected, []);
+    addRow(table, ui.submitted, "", c.delivered, ["", "cell-diff"]);
+    addRow(table, ui.repaired, "", c.corrected, ["cell-match", "cell-match"]);
+    const controls = actions();
+    const next = box("bottom", backButton());
+    const check = panel(ui.fictional, step.rerun, table, el("h3", "", step.question), controls);
+    ["accept", "hold"].forEach(function (key) {
+      const chosen = state.repairedDecision === key;
+      const b = button(step.actions[key], function () {
+        state.repairedDecision = key;
+        render("repair-" + key);
+        live.textContent = step.feedback[key];
+      }, chosen ? "selected" : "");
+      b.id = "repair-" + key;
+      b.setAttribute("aria-pressed", String(chosen));
+      controls.append(b);
+    });
+    if (state.repairedDecision) {
+      check.lastElementChild.append(result("", step.feedback[state.repairedDecision],
+        state.repairedDecision === "hold" ? "warn" : ""));
+      if (state.repairedDecision === "accept") {
+        next.append(button(step.next, function () { goPage(3); }, "primary"));
+      }
+    }
+    main.append(box("split", brief, check), next);
+  }
+
+  function dateRow(term, dates) {
+    const list = el("ol", "dates");
+    dates.forEach(function (day) { list.append(el("li", "", day)); });
+    const value = el("dd");
+    value.append(list);
+    return box("album-row", el("dt", "", term), value);
+  }
+  function album(step, includeRequest) {
+    const data = el("dl", "album-list");
+    data.append(dateRow(photos.inputLabel, photos.input), dateRow(photos.viewLabel, photos.view));
+    const contents = [];
+    if (includeRequest) {
+      contents.push(box("flow-tight", label(step.requestLabel), el("blockquote", "quote", photos.request)));
+    }
+    contents.push(box("flow-tight", el("p", "note", photos.month), data));
+    return panel(ui.fictional, photos.name, ...contents);
+  }
+  function noteField(title) {
+    const name = el("label", "field-label", title);
+    name.htmlFor = "reader-note";
+    const edit = el("textarea");
+    edit.id = "reader-note";
+    edit.rows = 4;
+    edit.value = state.note;
+    edit.autocomplete = "off";
+    edit.spellcheck = false;
+    if (state.transfer === "attempt") edit.setAttribute("aria-describedby", "validation");
+    edit.addEventListener("input", function () {
+      state.note = edit.value;
+      clearError();
+    });
+    return box("flow-tight", name, edit);
+  }
+  function clearError() {
+    const hint = document.getElementById("validation");
+    if (hint) hint.textContent = "";
+    const note = document.getElementById("reader-note");
+    if (note) note.removeAttribute("aria-invalid");
+  }
+  function showError(message, targetId) {
+    const target = document.getElementById(targetId);
+    if (targetId === "reader-note") target.setAttribute("aria-invalid", "true");
+    document.getElementById("validation").textContent = message;
+    target.focus();
+  }
+  function confidencePicker(step) {
+    const set = el("fieldset");
+    set.setAttribute("aria-describedby", "validation");
+    const options = box("options");
+    step.confidenceChoices.forEach(function (word, index) {
+      const option = el("label", "choice");
+      const radio = el("input");
+      radio.type = "radio";
+      radio.id = "confidence-" + index;
+      radio.name = "confidence";
+      radio.value = String(index);
+      radio.checked = state.confidence === index;
+      radio.addEventListener("change", function () {
+        state.confidence = index;
+        clearError();
+      });
+      option.append(radio, el("span", "", word));
+      options.append(option);
+    });
+    set.append(el("legend", "", step.confidence), options);
+    return set;
+  }
+  function transferAttempt(step) {
+    const brief = box("flow", heading(step.title), album(step, true));
+    const warning = el("p", "error");
+    warning.id = "validation";
+    warning.setAttribute("role", "alert");
+    const submit = button(step.compare, function () {
+      if (!state.note.trim()) { showError(step.missingNote, "reader-note"); return; }
+      if (state.confidence === null) { showError(step.missingConfidence, "confidence-0"); return; }
+      goTransfer("review");
+    }, "primary");
+    const task = box("answer-card flow", el("p", "lead", step.task), noteField(step.noteLabel),
+      confidencePicker(step), warning, submit);
+    main.append(box("split", brief, task), box("bottom", backButton()));
+  }
+  function transferReview(step) {
+    const brief = box("flow", heading(step.reviewTitle), ruleCard(step.clarificationLabel, step.clarification),
+      el("p", "", step.clarificationReason),
+      box("report flow-tight", label(step.modelLabel), el("p", "", step.model)));
+    const revise = box("answer-card flow", el("p", "", step.calibration[state.confidence]),
+      noteField(step.reviseLabel), button(step.exitAction, function () { goTransfer("exit"); }, "primary"));
+    main.append(box("split", brief, revise), box("bottom", backButton(function () { goTransfer("attempt"); })));
+  }
+  function transferExit(step) {
+    const brief = box("flow", heading(step.exitTitle), el("p", "lead", step.exitRule), album(step, false));
+    const decision = box("answer-card flow", el("p", "", step.exitPrompt));
+    if (state.exitDecision === "hold") {
+      decision.append(result("", step.exitFeedback.hold, "warn"),
+        button(step.retry, function () { goTransfer("exit"); }, "primary"));
+    } else {
+      const options = actions();
+      ["accept", "hold"].forEach(function (key) {
+        options.append(button(step.exitActions[key], function () {
+          if (key === "accept") { goTransfer("done"); return; }
+          state.exitDecision = key;
+          render("retry-decision");
+          live.textContent = step.exitFeedback.hold;
+        }));
+      });
+      decision.append(options);
+    }
+    if (state.exitDecision === "hold") decision.lastElementChild.id = "retry-decision";
+    main.append(box("split", brief, decision), box("bottom", backButton(function () { goTransfer("review"); })));
+  }
+  function finish(step) {
+    const reviews = el("details");
+    const list = el("ul", "reviews");
+    step.reviews.forEach(function (item) {
+      const entry = el("li");
+      entry.append(el("strong", "", item.when + ". "), el("span", "", item.what));
+      list.append(entry);
+    });
+    reviews.append(el("summary", "", step.reviewLabel), list);
+    const recap = box("answer-card flow", heading(step.done), el("p", "lead", step.exitFeedback.accept),
+      el("p", "", step.takeaway), reviews);
+    main.append(recap, box("bottom",
+      button(ui.edit, function () { goTransfer("review"); }), button(ui.restart, function () {
+        Object.assign(state, initialState);
+        goPage(0);
+      })));
+  }
+  function transfer(step) {
+    if (state.transfer === "attempt") transferAttempt(step);
+    else if (state.transfer === "review") transferReview(step);
+    else if (state.transfer === "exit") transferExit(step);
+    else finish(step);
+  }
+  const screens = [start, experiment, report, transfer];
+  function render(focus) {
+    const step = course.steps[state.page];
+    main.replaceChildren(metadata(step));
+    live.textContent = "";
+    screens[state.page](step);
+    if (focus === "top") {
+      document.getElementById("page-title").focus({preventScroll: true});
+      window.scrollTo(0, 0);
+    } else if (focus) {
+      const target = document.getElementById(focus);
+      if (target) target.focus({preventScroll: focus !== "retry-decision"});
+    }
+  }
+  function sourceNote() {
+    const source = course.source;
+    const details = el("details");
+    const url = el("a", "", source.url);
+    url.href = source.url;
+    url.target = "_blank";
+    url.rel = "noopener noreferrer";
+    url.referrerPolicy = "no-referrer";
+    url.setAttribute("aria-label", source.access);
+    details.append(el("summary", "", source.label),
+      el("p", "", [source.title, source.author, source.publisher, source.date].join(" · ")), url);
+    document.getElementById("source").append(details);
+  }
+  document.documentElement.lang = course.language;
+  document.title = course.title;
+  document.getElementById("brand").textContent = course.title;
+  document.getElementById("time").textContent = course.durationLabel;
+  sourceNote();
+  render();
+})();
+</script>
+</body>
+</html>

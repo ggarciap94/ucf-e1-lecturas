@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; media-src data:"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>Microlección</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fffdf7;
+  --ink: #192e2a;
+  --muted: #455953;
+  --pine: #164940;
+  --deep: #123c35;
+  --mint: #e4f0e7;
+  --line: #74857b;
+  --rule: #c8d1c4;
+  --clay: #78351a;
+  --wash: #fbefdf;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  font-size: 100%;
+  color: var(--ink);
+  background: #e6ebe3;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; line-height: 1.53; overflow-wrap: anywhere; }
+h1, h2, h3, p, figure, blockquote, pre, dl, dd, ol { margin: 0; }
+button, textarea, input { font: inherit; color: inherit; }
+button, summary, input[type="radio"], .choice { cursor: pointer; }
+button { touch-action: manipulation; }
+button:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible {
+  outline: 3px solid #9b420d;
+  outline-offset: 3px;
+}
+h2:focus, h3:focus { outline-offset: 4px; }
+code, pre { font-family: var(--mono); }
+#lesson {
+  --gutter: clamp(.9rem, 4vw, 3.1rem);
+  inline-size: min(100%, 59rem);
+  margin-inline: auto;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule), 0 .75rem 3rem #203b2912;
+}
+.mast {
+  padding: clamp(1.15rem, 3.8vw, 2.3rem) var(--gutter) clamp(1.3rem, 3.8vw, 2.35rem);
+  background: var(--deep);
+  color: #fffdf4;
+}
+.mast-line, .scene-line, .fixture-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+}
+.mast-line {
+  align-items: center;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid #86a498;
+  margin-bottom: clamp(.9rem, 2vw, 1.3rem);
+}
+.topic { font-weight: 700; letter-spacing: .015em; }
+.duration, .step-time, .case-label { font-size: .875rem; line-height: 1.45; }
+.duration { display: inline-flex; gap: .45rem; align-items: center; color: #e7f4e6; }
+.dial {
+  display: inline-block;
+  position: relative;
+  width: .9rem;
+  height: .9rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.dial::after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  top: 17%;
+  height: 32%;
+  width: 23%;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+h1, h2 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.036em; line-height: 1.05; }
+.introduction { margin-top: .85rem; max-inline-size: 66ch; color: #e6f0e7; }
+.steps { padding-inline: var(--gutter); border-bottom: 1px solid var(--line); background: #f0f3ea; }
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  padding: 0;
+}
+.step-list > li { min-inline-size: 0; }
+.step-button {
+  width: 100%;
+  min-block-size: 3.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .55rem .3rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: .94rem;
+  text-align: start;
+}
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.55rem;
+  height: 1.55rem;
+  padding-inline: .17rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.step-button[aria-current="step"] {
+  color: var(--deep);
+  border-bottom-color: var(--pine);
+  font-weight: 750;
+  background: #e2ece0;
+}
+.step-button[aria-current="step"] .step-number { background: var(--pine); color: white; border-color: var(--pine); }
+.step-button:focus-visible { outline-offset: -4px; }
+.page { padding: clamp(1.15rem, 3.6vw, 2.25rem) var(--gutter) 0; min-inline-size: 0; }
+.scene-line { color: var(--muted); margin-bottom: .45rem; }
+.case-label { font-weight: 650; }
+.step-time { font-variant-numeric: tabular-nums; }
+h2 { font-size: clamp(1.8rem, 4.4vw, 2.7rem); line-height: 1.12; letter-spacing: -.028em; }
+h3, legend, .field-title {
+  font-family: var(--sans);
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 720;
+  letter-spacing: -.012em;
+}
+.lead { max-inline-size: 66ch; margin-top: .7rem; font-size: 1.035rem; }
+.flow, .return-part, .editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.05rem;
+  min-inline-size: 0;
+}
+.flow { margin-top: 1.35rem; }
+.raw:empty { display: none; }
+.status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.artifact-pair, .choice-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.artifact {
+  padding: clamp(.95rem, 2.6vw, 1.45rem);
+  border: 1px solid var(--line);
+  border-top-width: 4px;
+  border-radius: .25rem;
+  min-inline-size: 0;
+}
+.evidence-card { background: #fffefa; }
+.evidence-card blockquote { margin: .8rem 0 1rem; color: var(--ink); font-family: var(--serif); font-size: 1.16rem; line-height: 1.4; }
+.rule-card { background: var(--mint); border-color: #547565; border-top-color: var(--pine); }
+.path { display: block; margin: .5rem 0 .75rem; color: var(--pine); font-size: .88rem; }
+.rule-text { max-inline-size: 45ch; font-weight: 550; }
+.gloss { margin-top: .8rem; color: var(--muted); font-size: .93rem; }
+.preview { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 1rem; }
+.preview caption { caption-side: top; text-align: start; font-size: .85rem; color: var(--muted); margin-bottom: .3rem; }
+.preview th, .preview td { text-align: start; padding: .4rem .6rem; border: 1px solid var(--line); }
+.preview th { background: #eff2e9; font: 600 .9rem/1.4 var(--mono); }
+.choice-group { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+legend { padding: 0; margin-bottom: .65rem; max-inline-size: 100%; }
+.choices { display: grid; gap: .45rem; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-block-size: 3.05rem;
+  padding: .6rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: #fffefa;
+  line-height: 1.38;
+}
+.choice input { flex: 0 0 auto; margin: .1rem 0; width: 1.15rem; height: 1.15rem; accent-color: var(--pine); }
+.choice:has(input:checked) { background: #e8f2e9; border-color: var(--pine); box-shadow: inset 3px 0 var(--pine); }
+.choice:has(input:focus-visible) { outline: 3px solid #9b420d; outline-offset: 2px; }
+.choice input:focus-visible { outline-offset: 1px; }
+.status:not(:empty), .plain-note, .self-check {
+  border-left: 4px solid var(--line);
+  padding: .8rem 1rem;
+  background: #f1f2eb;
+  max-inline-size: 76ch;
+}
+.status p, .field-hint, .carry p, .source p, .self-check { max-inline-size: 70ch; }
+.status-title { display: block; margin-bottom: .2rem; }
+.status.attention:not(:empty), .status.difference:not(:empty) { background: var(--wash); border-color: #8c4b27; }
+.status.supported:not(:empty) { background: var(--mint); border-color: var(--pine); }
+.status:empty { margin: 0; padding: 0; }
+.fixture { border: 1px solid var(--line); border-radius: .25rem; background: #fffefa; }
+.fixture-heading { background: #eef1e8; border-bottom: 1px solid var(--line); padding: .65rem .9rem; }
+.fixture-heading code, .fixture-fields dt { font: .9rem/1.45 var(--mono); color: var(--muted); }
+.fixture-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fixture-field { min-inline-size: 0; padding: .6rem .9rem .75rem; }
+.fixture-field + .fixture-field { border-left: 1px solid var(--rule); }
+.fixture-fields dd { font-weight: 650; margin-top: .15rem; }
+.choice-pair > .choice-group { display: block; }
+.button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-block-size: 2.9rem;
+  max-inline-size: 100%;
+  padding: .6rem 1.05rem;
+  line-height: 1.35;
+  font-weight: 680;
+  border: 1.5px solid var(--pine);
+  border-radius: .3rem;
+  text-align: center;
+}
+.primary, .next { background: var(--pine); color: #fffefa; }
+.secondary, .back { background: var(--paper); color: var(--pine); }
+.comparison { background: #fafbf5; border: 1px solid var(--line); border-radius: .3rem; }
+.figure-head { padding: .85rem 1rem .75rem; background: #e8ede3; border-bottom: 1px solid var(--line); }
+.figure-head p { font-size: .94rem; color: var(--muted); margin-top: .25rem; }
+.track {
+  display: grid;
+  grid-template-columns: minmax(7.7rem, 1fr) minmax(0, 3.1fr);
+  align-items: center;
+  gap: .55rem .9rem;
+  padding: .8rem 1rem;
+}
+.track + .track { border-top: 1px solid var(--rule); }
+.track-label { font-size: .95rem; font-weight: 680; }
+.track-status { display: block; color: var(--muted); font-size: .84rem; font-weight: 500; }
+.track-cells { display: grid; grid-template-columns: repeat(var(--slots), minmax(0, 1fr)); gap: .35rem; list-style: none; padding: 0; }
+.slot, .track-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .45rem;
+  min-block-size: 2.8rem;
+  border: 1px solid #7b8c7d;
+  border-radius: .2rem;
+  padding: .34rem .25rem;
+  text-align: center;
+  background: #fffefa;
+}
+.slot code { font-size: .93rem; }
+.rule-track .slot { background: #e8f1e9; }
+.slot.slot-end { border-style: dashed; background: transparent; color: var(--muted); font-family: var(--serif); font-style: italic; }
+.slot.slot-diff { background: #fbe4cd; border: 2px solid #8c4524; color: var(--clay); font-weight: 650; }
+.diff-label { font: 720 .78rem/1.2 var(--sans); }
+.track-pending { background: transparent; border-style: dashed; color: var(--muted); font-size: .95rem; }
+.disclosure { min-inline-size: 0; border-top: 1px solid var(--rule); }
+summary {
+  display: list-item;
+  min-block-size: 2.85rem;
+  padding: .65rem .1rem;
+  line-height: 1.5;
+  color: var(--pine);
+  font-weight: 670;
+}
+.disclosure > p { margin: .2rem 0 .65rem; }
+.disclosure > .button { margin-bottom: .65rem; }
+.csv {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .95rem;
+  background: var(--deep);
+  color: #f6faf1;
+  padding: .85rem 1rem;
+  border-radius: .2rem;
+}
+.receipt { border: 1px solid var(--line); border-radius: .25rem; background: #fffefa; }
+.receipt-title { background: #e8ede3; padding: .65rem 1rem; border-bottom: 1px solid var(--line); font-weight: 700; }
+.receipt-lines { padding: .4rem 1rem; }
+.receipt-row {
+  display: grid;
+  grid-template-columns: minmax(5.7rem, .7fr) minmax(0, 2.6fr);
+  gap: .25rem .7rem;
+  padding: .3rem 0;
+  align-items: baseline;
+}
+.receipt-row + .receipt-row { border-top: 1px solid var(--rule); }
+.receipt-row dt { color: var(--muted); font-size: .92rem; }
+.receipt-row dd { font: .94rem/1.45 var(--mono); }
+.receipt-row.observed dd, .receipt-row.failure dd { color: var(--clay); font-weight: 650; }
+.receipt-row.failure dd { font-family: var(--sans); }
+.editor { gap: .6rem; }
+.field-hint { color: var(--muted); }
+.note-input { border: 1.5px solid var(--line); border-radius: .3rem; padding: .7rem .85rem; width: 100%; resize: vertical; min-block-size: 6rem; background: white; }
+.note-input::placeholder { color: #58665f; opacity: 1; }
+.message { border: 2px solid var(--pine); border-radius: .3rem; padding: clamp(.8rem, 2.5vw, 1.3rem); background: var(--mint); }
+.user-note { white-space: pre-wrap; margin: .65rem 0 1rem; max-inline-size: 68ch; }
+.carry { border-top: 2px solid var(--pine); padding: .9rem 0 0; }
+.carry p { margin-top: .35rem; }
+.pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem;
+  border-top: 1px solid var(--rule);
+  margin: 1.5rem var(--gutter) 0;
+  padding: 1rem 0;
+}
+.next { margin-inline-start: auto; }
+.next::after, .back::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: .45rem;
+  block-size: .45rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.back::before { transform: rotate(-135deg); }
+.footer { padding: .05rem var(--gutter) .8rem; background: #f0f3ea; border-top: 1px solid var(--line); }
+.source { border-top: 0; font-size: .95rem; }
+.source summary { font-weight: 650; }
+.source .citation { margin-bottom: 0; }
+.source-url { display: inline-block; max-inline-size: 100%; min-block-size: 2.8rem; padding: .6rem 0; color: #134b43; text-decoration-thickness: .09em; text-underline-offset: .18em; }
+@media (hover: hover) {
+  .choice:hover, .back:hover, .secondary:hover, .step-button:hover { background: #e8eee2; }
+  .primary:hover, .next:hover { background: #0b3931; }
+  summary:hover, .source-url:hover { text-decoration: underline; }
+}
+@media (max-width: 42rem) {
+  .artifact-pair, .choice-pair { grid-template-columns: minmax(0, 1fr); }
+  .track { grid-template-columns: minmax(0, 1fr); }
+  .artifact-pair { gap: .75rem; }
+}
+@media (max-width: 28rem) {
+  .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-button { justify-content: start; padding-inline: .55rem; min-block-size: 2.9rem; }
+  .step-list > li:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .figure-head, .track { padding-inline: .65rem; }
+  .fixture-field { padding-inline: .55rem; }
+  .track-cells { gap: .25rem; }
+  .slot code { font-size: .87rem; }
+  .slot { padding-inline: .12rem; }
+  .receipt-lines { padding-inline: .7rem; }
+  .receipt-row { grid-template-columns: minmax(0, 1fr); gap: .05rem; }
+  .pager { align-items: stretch; }
+  .pager .button { flex: 1 1 auto; }
+}
+@media (forced-colors: active) {
+  .choice:has(input:checked), .step-button[aria-current="step"], .slot.slot-diff { outline: 2px solid Highlight; outline-offset: -3px; }
+}
+</style>
+</head>
+<body>
+<main id="lesson"></main>
+<script type="application/json" id="course-source">{"version": 1, "id": "aceptar-el-csv", "language": "es", "topic": "Harness Engineering", "title": "¿Aceptarías el cambio?", "durationMinutes": 5, "durationLabel": "5 minutos", "audience": "Persona adulta que empieza a revisar entregas de agentes de software.", "objective": "Localizar la evidencia que falta, diseñar una comprobación de la entrega y devolver al agente un resultado reproducible para decidir sobre la revisión.", "introduction": "En Harness Engineering diseñas el entorno de trabajo del agente. En el caso de OpenAI, el equipo mantuvo conocimiento en el repositorio e hizo comprobables ciertas restricciones. Aquí ensayarás cómo devolver el resultado de una prueba al agente.", "contextLabel": "Caso sintético · Programa de una feria", "scenario": {"rule": {"label": "La regla del proyecto", "path": "reglas/programa.md", "text": "El CSV público lleva únicamente las columnas sala y actividad, en ese orden. La ficha interna conserva montaje.", "gloss": "El repositorio es donde el equipo guarda el proyecto y sus reglas.", "expected": ["sala", "actividad"]}, "fixture": {"label": "Ficha de ensayo", "id": "feria-01", "fields": ["sala", "actividad", "montaje"], "values": {"sala": "Patio", "actividad": "Grabado", "montaje": "Dos mesas"}}, "checkName": "cabecera-publica", "initial": {"label": "Entrega inicial", "note": "«Ya quité montaje del programa público. Mira cómo queda la vista previa.»", "preview": ["sala", "actividad"], "csv": "sala,actividad,montaje\nPatio,Grabado,\n"}, "revised": {"label": "Entrega revisada", "preview": ["sala", "actividad"], "csv": "sala,actividad\nPatio,Grabado\n"}}, "stages": [{"id": "delivery", "nav": "Entrega", "seconds": 60, "timeLabel": "1 min", "title": "Una vista previa convincente", "lead": "Una feria publica su programa en un archivo CSV, una tabla en texto. En ese archivo, la primera fila se llama cabecera y nombra las columnas.", "agentLabel": "Lo que entrega el agente", "previewLabel": "Vista previa del programa", "prompt": "¿Qué evidencia te falta para aceptar el cambio?", "choices": [{"id": "rows", "label": "El número de actividades que se exportaron", "feedback": "Contar actividades comprueba las filas. Un archivo con el recuento correcto aún puede tener una columna de más."}, {"id": "header", "label": "La primera fila del CSV que se descarga", "feedback": "Esa fila te permite contrastar el archivo que recibirá el público con la regla del repositorio. Ya sabes qué leer y con qué compararlo."}, {"id": "screen", "label": "Otra actividad mostrada en la vista previa", "feedback": "Una segunda actividad aporta evidencia sobre la pantalla. El CSV podría añadir una columna al escribir el archivo. Sigue pendiente leer su cabecera."}], "next": "Diseñar la prueba"}, {"id": "test", "nav": "Prueba", "seconds": 105, "timeLabel": "1 min 45 s", "title": "Diseña una comprobación", "lead": "Usa esta ficha en la entrega inicial. El dato de montaje pertenece al equipo que prepara la sala. Elige qué salida leer y qué condición exigir.", "targetPrompt": "¿Dónde leerás la cabecera?", "targets": [{"id": "preview", "label": "En la vista previa"}, {"id": "csv", "label": "En el CSV descargado"}], "conditionPrompt": "¿Cuándo pasará tu prueba?", "conditions": [{"id": "contains", "label": "Cuando aparezcan sala y actividad"}, {"id": "exact", "label": "Cuando la lista completa sea sala, actividad, en ese orden"}], "run": "Ejecutar mi prueba", "incomplete": "Elige la salida y la condición para ejecutar la prueba.", "proofTitle": "La cabecera, posición por posición", "previewTrack": "Vista previa", "csvTrack": "CSV inicial", "waiting": "Por leer con tu prueba", "pass": "Tu condición se cumple", "fail": "Tu condición falla", "feedback": {"preview": "Has comprobado la pantalla. La regla se aplica al CSV y aún falta leerlo. Conserva la condición si te sirve y cambia la salida.", "contains": "Tu prueba encontró sala y actividad. También pasó con montaje en tercer lugar porque solo exigía presencia. Prueba qué ocurre al comparar la lista completa.", "exact": "El CSV tiene una tercera columna, montaje, incluso con su celda vacía. La regla exige que la cabecera termine tras actividad. Esta diferencia justifica devolver la entrega."}, "rawLabel": "Inspeccionar la salida leída", "next": "Preparar la devolución"}, {"id": "return", "nav": "Devolución", "seconds": 90, "timeLabel": "1 min 30 s", "title": "Escribe el siguiente mensaje al agente", "lead": "La salida de la prueba puede volver al agente en su siguiente turno de trabajo. Adjunta el registro y añade una instrucción para que sepa qué corregir y cómo demostrar el cambio.", "referencePrompt": "Para adjuntar evidencia, hace falta comparar toda la cabecera del CSV inicial con la regla del proyecto.", "referenceAction": "Ejecutar esa comparación", "receiptTitle": "Registro que se adjunta", "receipt": {"run": "Prueba", "input": "Entrada", "source": "Regla", "expected": "Esperada", "observed": "Leída del CSV", "status": "Resultado", "failure": "Falla en la entrega inicial", "success": "Pasa en la entrega inicial"}, "noteLabel": "Tu instrucción", "hint": "Nombra la salida que debe corregir y el resultado que pedirás después. El registro ya aporta la ficha y las dos cabeceras.", "placeholder": "Corrige… Después, ejecuta… y adjunta…", "assemble": "Preparar el mensaje", "empty": "Escribe una instrucción o usa el ejemplo para acompañar el registro.", "exampleLabel": "Consultar una instrucción posible", "example": "Corrige la exportación pública para que la cabecera termine después de actividad. Conserva montaje en la ficha interna. Repite cabecera-publica con feria-01 y adjunta al siguiente mensaje la cabecera obtenida y el resultado de la prueba.", "useExample": "Usar esta instrucción", "prepared": "Siguiente mensaje al agente", "preparedHint": "Este mensaje de práctica reúne la evidencia y tu petición. Al releerlo, comprueba si el agente sabría qué salida tocar, qué ensayo repetir y qué resultado devolverte.", "edit": "Editar mi instrucción", "next": "Revisar la segunda entrega"}, {"id": "decision", "nav": "Decisión", "seconds": 45, "timeLabel": "45 s", "title": "Decide sobre la segunda entrega", "lead": "El agente presenta una revisión con la misma vista previa. Repite la comparación completa en el CSV con feria-01. Mantener la ficha y la regla permite ver qué cambió entre las entregas.", "proofTitle": "Dos entregas ante la misma regla", "firstTrack": "CSV inicial", "secondTrack": "CSV revisado", "waiting": "Pendiente de lectura", "rerun": "Repetir la misma prueba", "repeatFirst": "Todavía falta leer el CSV revisado. Repite la prueba y decide con las dos lecturas a la vista.", "prompt": "Con esta evidencia, ¿qué aceptarías?", "choices": [{"id": "erase", "label": "Pediría borrar montaje también de la ficha interna", "feedback": "La regla permite guardar montaje en la ficha interna. Lo que debes revisar es si esa columna aparece en el archivo público."}, {"id": "scope", "label": "Aceptaría la cabecera del CSV revisado para esta ficha", "feedback": "La prueba reprodujo el fallo inicial y mostró que la revisión entrega exactamente las dos columnas exigidas. Puedes aceptar ese aspecto de la entrega para la ficha ensayada."}, {"id": "all", "label": "Daría por revisados todos los datos del programa", "feedback": "Esta comparación solo leyó la cabecera de un CSV. Para afirmar algo sobre el contenido de las filas u otras fichas necesitarías evidencia adicional."}], "keepTitle": "Qué queda en el repositorio", "keep": "Guarda juntos la regla, la ficha feria-01 y la prueba cabecera-publica. Así el siguiente cambio se puede revisar con el mismo criterio y el agente puede recibir la diferencia exacta si la prueba falla.", "next": "Volver a la entrega", "unresolved": "La cabecera revisada aún difiere de la regla. Devuelve esta lectura al agente y pídele que repita la prueba tras la corrección.", "initialClause": "El CSV inicial", "revisedClause": "El CSV revisado"}], "comparison": {"expectedLabel": "Regla del proyecto", "end": "Fin", "surplus": "Sobra", "mismatch": "Difiere", "caption": "Lee las casillas de izquierda a derecha. «Fin» señala dónde termina la cabecera.", "observedLabel": "Salida por leer", "passLabel": "Cumple la regla", "failLabel": "Incumple la regla"}, "source": {"label": "El caso documentado de OpenAI", "summary": "En el caso descrito por Ryan Lopopolo, el equipo diseñó el entorno de trabajo del agente, mantuvo conocimiento en el repositorio, hizo comprobables ciertas restricciones y usó ciclos de retroalimentación.", "linkToLesson": "La feria y sus archivos son un ejemplo inventado para practicar esas decisiones.", "title": "Harness engineering", "author": "Ryan Lopopolo", "publisher": "OpenAI", "date": "11 de febrero de 2026", "url": "https://openai.com/index/harness-engineering/"}, "ui": {"contents": "Pasos de la microlección", "previous": "Atrás", "instructionAdded": "Se ha añadido la instrucción de ejemplo. Puedes editarla antes de preparar el mensaje."}}</script>
+<script>
+(function startLesson(doc, win) {
+  "use strict";
+  const course = JSON.parse(doc.getElementById("course-source").textContent);
+  const scene = course.scenario;
+  const root = doc.getElementById("lesson");
+  const state = {
+    gap: null, target: null, condition: null, lastRun: null,
+    initialEvidence: null, draft: "", prepared: false, retest: null, verdict: null
+  };
+
+  function element(tag, className, content) {
+    const node = doc.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function button(label, className, act) {
+    const node = element("button", className, label);
+    node.type = "button";
+    node.addEventListener("click", act);
+    return node;
+  }
+
+  function statusRegion() {
+    const box = element("div", "status");
+    box.setAttribute("role", "status");
+    box.setAttribute("aria-atomic", "true");
+    return box;
+  }
+
+  function say(box, words, tone, title) {
+    box.replaceChildren();
+    box.className = "status" + (tone ? " " + tone : "");
+    if (title) box.append(element("strong", "status-title", title));
+    if (words) box.append(element("p", "", words));
+  }
+
+  function choices(name, prompt, options, selected, pick) {
+    const field = element("fieldset", "choice-group");
+    const list = element("div", "choices");
+    const inputs = [];
+    field.append(element("legend", "", prompt), list);
+    options.forEach(function (option) {
+      const label = element("label", "choice");
+      const input = element("input");
+      input.type = "radio";
+      input.name = name;
+      input.value = option.id;
+      input.checked = option.id === selected;
+      input.addEventListener("change", function () {
+        if (input.checked) pick(option);
+      });
+      label.append(input, element("span", "", option.label));
+      list.append(label);
+      inputs.push(input);
+    });
+    return {field, inputs};
+  }
+
+  function optionById(options, id) {
+    return options.find(function (option) { return option.id === id; });
+  }
+
+  function disclose(label) {
+    const details = element("details", "disclosure");
+    details.append(element("summary", "", label));
+    return details;
+  }
+
+  function previewTable(headers, caption) {
+    const table = element("table", "preview");
+    const head = element("thead");
+    const body = element("tbody");
+    const headerRow = element("tr");
+    const dataRow = element("tr");
+    headers.forEach(function (field) {
+      const th = element("th", "", field);
+      th.scope = "col";
+      headerRow.append(th);
+      dataRow.append(element("td", "", scene.fixture.values[field]));
+    });
+    head.append(headerRow);
+    body.append(dataRow);
+    table.append(element("caption", "", caption), head, body);
+    return table;
+  }
+
+  function readTest(version, target, condition) {
+    const artifact = scene[version];
+    const expected = scene.rule.expected;
+    const observed = target === "csv"
+      ? artifact.csv.split(/\r?\n/, 1)[0].split(",")
+      : artifact.preview.slice();
+    const identical = expected.length === observed.length &&
+      expected.every(function (name, index) { return name === observed[index]; });
+    const passes = condition === "exact" ? identical :
+      expected.every(function (name) { return observed.includes(name); });
+    return {version, target, condition, expected, observed, passes};
+  }
+
+  function compareFigure(title, tracks, pendingLabel) {
+    const fig = element("figure", "comparison");
+    const caption = element("figcaption", "figure-head");
+    caption.append(element("h3", "", title), element("p", "", course.comparison.caption));
+    fig.append(caption);
+    const expected = scene.rule.expected;
+    const count = Math.max(expected.length + 1, ...tracks.map(function (t) {
+      return t.values ? t.values.length : 0;
+    }));
+    const all = [{label: course.comparison.expectedLabel, values: expected, rule: true}].concat(tracks);
+    all.forEach(function (track) {
+      const row = element("div", "track" + (track.rule ? " rule-track" : ""));
+      const label = element("span", "track-label", track.label);
+      if (track.status) label.append(element("small", "track-status", track.status));
+      row.append(label);
+      if (!track.values) {
+        row.append(element("span", "track-pending", pendingLabel));
+      } else {
+        const cells = element("ol", "track-cells");
+        cells.setAttribute("aria-label", track.label);
+        cells.style.setProperty("--slots", String(count));
+        for (let i = 0; i < count; i += 1) {
+          const value = track.values[i];
+          const atEnd = value === undefined;
+          const different = !track.rule && value !== expected[i];
+          const cell = element("li", "slot" + (atEnd ? " slot-end" : "") + (different ? " slot-diff" : ""));
+          cell.append(element(atEnd ? "span" : "code", "", atEnd ? course.comparison.end : value));
+          if (different) {
+            cell.append(element("span", "diff-label", expected[i] === undefined
+              ? course.comparison.surplus : course.comparison.mismatch));
+          }
+          cells.append(cell);
+        }
+        row.append(cells);
+      }
+      fig.append(row);
+    });
+    return fig;
+  }
+
+  function delivery(container, stage) {
+    const pair = element("div", "artifact-pair");
+    const view = element("article", "artifact evidence-card");
+    view.append(element("h3", "", stage.agentLabel), element("blockquote", "", scene.initial.note),
+      previewTable(scene.initial.preview, stage.previewLabel));
+    const rule = element("article", "artifact rule-card");
+    rule.append(element("h3", "", scene.rule.label), element("code", "path", scene.rule.path),
+      element("p", "rule-text", scene.rule.text), element("p", "gloss", scene.rule.gloss));
+    pair.append(view, rule);
+    const response = statusRegion();
+    const group = choices("gap", stage.prompt, stage.choices, state.gap, function (option) {
+      state.gap = option.id;
+      say(response, option.feedback, option.id === "header" ? "supported" : "attention");
+    });
+    if (state.gap) {
+      say(response, optionById(stage.choices, state.gap).feedback, state.gap === "header" ? "supported" : "attention");
+    }
+    container.append(pair, group.field, response);
+  }
+
+  function fixture() {
+    const box = element("section", "fixture");
+    const heading = element("div", "fixture-heading");
+    heading.append(element("h3", "", scene.fixture.label), element("code", "", scene.fixture.id));
+    const fields = element("dl", "fixture-fields");
+    scene.fixture.fields.forEach(function (field) {
+      const pair = element("div", "fixture-field");
+      pair.append(element("dt", "", field), element("dd", "", scene.fixture.values[field]));
+      fields.append(pair);
+    });
+    box.append(heading, fields);
+    return box;
+  }
+
+  function testBench(container, stage) {
+    const board = element("div", "choice-pair");
+    const result = statusRegion();
+    const proof = element("div");
+    const raw = element("div", "raw");
+    function draw() {
+      const run = state.lastRun;
+      const label = state.target === "preview" ? stage.previewTrack : stage.csvTrack;
+      proof.replaceChildren(compareFigure(stage.proofTitle, [
+        {label: state.target ? label : course.comparison.observedLabel, values: run ? run.observed : null}
+      ], stage.waiting));
+      raw.replaceChildren();
+      if (!run) {
+        say(result, "");
+        return;
+      }
+      const lesson = run.target === "preview" ? "preview" : run.condition;
+      say(result, stage.feedback[lesson], lesson === "exact" ? "difference" : "attention", run.passes ? stage.pass : stage.fail);
+      const details = disclose(stage.rawLabel);
+      if (run.target === "csv") {
+        details.append(element("pre", "csv", scene.initial.csv.trimEnd()));
+      } else {
+        details.append(previewTable(scene.initial.preview, course.stages[0].previewLabel));
+      }
+      raw.append(details);
+    }
+    const target = choices("target", stage.targetPrompt, stage.targets, state.target, function (option) {
+      state.target = option.id;
+      state.lastRun = null;
+      draw();
+    });
+    const condition = choices("condition", stage.conditionPrompt, stage.conditions, state.condition, function (option) {
+      state.condition = option.id;
+      state.lastRun = null;
+      draw();
+    });
+    board.append(target.field, condition.field);
+    const runButton = button(stage.run, "button primary", function () {
+      if (!state.target || !state.condition) {
+        say(result, stage.incomplete, "attention");
+        (state.target ? condition : target).inputs[0].focus();
+        return;
+      }
+      state.lastRun = readTest("initial", state.target, state.condition);
+      if (state.target === "csv" && state.condition === "exact") state.initialEvidence = state.lastRun;
+      draw();
+    });
+    container.append(fixture(), board, runButton, result, proof, raw);
+    draw();
+  }
+
+  function record(stage, run) {
+    const box = element("div", "receipt");
+    const title = element("p", "receipt-title", stage.receiptTitle);
+    const lines = element("dl", "receipt-lines");
+    function line(label, value, special) {
+      const row = element("div", special ? "receipt-row " + special : "receipt-row");
+      row.append(element("dt", "", label), element("dd", "", value));
+      lines.append(row);
+    }
+    line(stage.receipt.run, scene.checkName);
+    line(stage.receipt.input, scene.fixture.id);
+    line(stage.receipt.source, scene.rule.path);
+    line(stage.receipt.expected, run.expected.join(","));
+    line(stage.receipt.observed, run.observed.join(","), "observed");
+    line(stage.receipt.status, run.passes ? stage.receipt.success : stage.receipt.failure, run.passes ? "" : "failure");
+    box.append(title, lines);
+    return box;
+  }
+
+  function returnNote(container, stage) {
+    const part = element("div", "return-part");
+    container.append(part);
+    function update(focusTarget) {
+      part.replaceChildren();
+      if (!state.initialEvidence) {
+        const pending = element("p", "plain-note", stage.referencePrompt);
+        const reference = button(stage.referenceAction, "button secondary", function () {
+          state.initialEvidence = readTest("initial", "csv", "exact");
+          update(true);
+        });
+        part.append(pending, reference);
+        return;
+      }
+      const run = state.initialEvidence;
+      if (state.prepared) {
+        const message = element("article", "message");
+        const head = element("h3", "", stage.prepared);
+        head.tabIndex = -1;
+        message.append(head, element("p", "user-note", state.draft.trim()), record(stage, run));
+        const edit = button(stage.edit, "button secondary", function () {
+          state.prepared = false;
+          update(true);
+        });
+        const model = disclose(stage.exampleLabel);
+        model.append(element("p", "", stage.example));
+        part.append(message, element("p", "self-check", stage.preparedHint), model, edit);
+        if (focusTarget) head.focus();
+        return;
+      }
+      const editor = element("div", "editor");
+      const label = element("label", "field-title", stage.noteLabel);
+      const area = element("textarea", "note-input");
+      area.id = "instruction";
+      area.placeholder = stage.placeholder;
+      area.rows = 4;
+      area.autocomplete = "off";
+      area.value = state.draft;
+      label.htmlFor = area.id;
+      const hint = element("p", "field-hint", stage.hint);
+      hint.id = "instruction-hint";
+      area.setAttribute("aria-describedby", hint.id);
+      const notice = statusRegion();
+      area.addEventListener("input", function () {
+        state.draft = area.value;
+        say(notice, "");
+      });
+      const example = disclose(stage.exampleLabel);
+      example.append(element("p", "", stage.example),
+        button(stage.useExample, "button secondary", function () {
+          area.value = stage.example;
+          state.draft = area.value;
+          example.open = false;
+          say(notice, course.ui.instructionAdded, "supported");
+          area.focus();
+        }));
+      const prepare = button(stage.assemble, "button primary", function () {
+        state.draft = area.value;
+        if (!state.draft.trim()) {
+          say(notice, stage.empty, "attention");
+          area.focus();
+          return;
+        }
+        state.prepared = true;
+        update(true);
+      });
+      editor.append(label, hint, area, example, prepare, notice);
+      part.append(record(stage, run), editor);
+      if (focusTarget) area.focus();
+    }
+    update(false);
+  }
+
+  function decision(container, stage) {
+    const proof = element("div");
+    const testStatus = statusRegion();
+    const answer = statusRegion();
+    const carry = element("aside", "carry");
+    carry.append(element("h3", "", stage.keepTitle), element("p", "", stage.keep));
+    function track(label, run) {
+      if (!run) return {label, values: null};
+      return {label, values: run.observed, status: run.passes ? course.comparison.passLabel : course.comparison.failLabel};
+    }
+    function drawProof() {
+      const first = track(stage.firstTrack, state.initialEvidence);
+      const second = track(stage.secondTrack, state.retest);
+      proof.replaceChildren(compareFigure(stage.proofTitle, [first, second], stage.waiting));
+      if (state.retest) {
+        const summary = stage.initialClause + " " + first.status.toLowerCase() + ". " +
+          stage.revisedClause + " " + second.status.toLowerCase() + ".";
+        say(testStatus, summary, state.retest.passes ? "supported" : "difference");
+      }
+    }
+    function drawAnswer() {
+      carry.hidden = true;
+      if (!state.verdict) {
+        say(answer, "");
+        return;
+      }
+      if (!state.retest) {
+        say(answer, stage.repeatFirst, "attention");
+        return;
+      }
+      const option = optionById(stage.choices, state.verdict);
+      const supported = option.id === "scope" && state.retest.passes;
+      const message = state.retest.passes ? option.feedback : stage.unresolved;
+      say(answer, message, supported ? "supported" : "attention");
+      carry.hidden = !supported;
+    }
+    const group = choices("verdict", stage.prompt, stage.choices, state.verdict, function (option) {
+      state.verdict = option.id;
+      drawAnswer();
+    });
+    const repeat = button(stage.rerun, "button primary", function () {
+      state.initialEvidence = readTest("initial", "csv", "exact");
+      state.retest = readTest("revised", "csv", "exact");
+      state.verdict = null;
+      group.inputs.forEach(function (input) { input.checked = false; });
+      drawProof();
+      drawAnswer();
+    });
+    container.append(proof, repeat, testStatus, group.field, answer, carry);
+    drawProof();
+    drawAnswer();
+  }
+
+  function sourcePanel() {
+    const source = course.source;
+    const panel = disclose(source.label);
+    panel.className = "source disclosure";
+    const citation = element("p", "citation");
+    citation.append(element("cite", "", source.title), doc.createTextNode(" · " + [source.author, source.publisher, source.date].join(" · ")));
+    const link = element("a", "source-url", source.url);
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.referrerPolicy = "no-referrer";
+    panel.append(element("p", "", source.summary), element("p", "", source.linkToLesson), citation, link);
+    return panel;
+  }
+
+  doc.title = course.title + " | " + course.topic;
+  doc.documentElement.lang = course.language;
+  const mast = element("header", "mast");
+  const top = element("div", "mast-line");
+  const clock = element("span", "duration");
+  const dial = element("span", "dial");
+  dial.setAttribute("aria-hidden", "true");
+  clock.append(dial, doc.createTextNode(course.durationLabel));
+  top.append(element("span", "topic", course.topic), clock);
+  const intro = element("p", "introduction", course.introduction);
+  mast.append(top, element("h1", "", course.title), intro);
+
+  const nav = element("nav", "steps");
+  nav.setAttribute("aria-label", course.ui.contents);
+  const list = element("ol", "step-list");
+  const stepButtons = course.stages.map(function (stage, index) {
+    const item = element("li");
+    const tab = button("", "step-button", function () { goTo(index, true); });
+    tab.setAttribute("aria-controls", "scene");
+    const indexLabel = element("span", "step-number", String(index + 1));
+    tab.append(indexLabel, element("span", "step-name", stage.nav));
+    item.append(tab);
+    list.append(item);
+    return tab;
+  });
+  nav.append(list);
+  const page = element("section", "page");
+  page.id = "scene";
+  page.setAttribute("aria-labelledby", "scene-title");
+  const pager = element("div", "pager");
+  const footer = element("footer", "footer");
+  footer.append(sourcePanel());
+  root.append(mast, nav, page, pager, footer);
+  const builders = {delivery, test: testBench, return: returnNote, decision};
+
+  function goTo(index, focusTitle) {
+    const stage = course.stages[index];
+    intro.hidden = index !== 0;
+    stepButtons.forEach(function (tab, i) {
+      if (i === index) tab.setAttribute("aria-current", "step");
+      else tab.removeAttribute("aria-current");
+    });
+    const context = element("div", "scene-line");
+    context.append(element("span", "case-label", course.contextLabel), element("span", "step-time", stage.timeLabel));
+    const heading = element("h2", "", stage.title);
+    heading.id = "scene-title";
+    heading.tabIndex = -1;
+    const body = element("div", "flow");
+    page.replaceChildren(context, heading, element("p", "lead", stage.lead), body);
+    builders[stage.id](body, stage);
+    pager.replaceChildren();
+    if (index > 0) {
+      pager.append(button(course.ui.previous, "button back", function () { goTo(index - 1, true); }));
+    }
+    const nextIndex = (index + 1) % course.stages.length;
+    const next = button(stage.next, "button next", function () { goTo(nextIndex, true); });
+    pager.append(next);
+    if (focusTitle) {
+      heading.focus({preventScroll: true});
+      win.scrollTo(0, 0);
+    }
+  }
+  goTo(0, false);
+})(document, window);
+</script>
+</body>
+</html>

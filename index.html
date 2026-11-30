@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>Dos maneras de entender Harness Engineering</title><link rel="stylesheet" href="lectura.css"><script src="lectura.js" defer></script></head>
+<body>
+<header class="mast"><div><b>Universal Course Factory</b><span>E1 · Edición 01</span></div></header>
+<main>
+<section id="inicio">
+<p class="kicker">Revisión de aprendizaje</p>
+<h1>Dos maneras de entender Harness Engineering</h1>
+<p class="lead">Lee dos explicaciones de cinco minutos. Elige la más clara y señala el fragmento que te ayudó a entender.</p>
+<form id="diagnostico"><label for="previa">Antes de leer</label>
+<p>Un agente dice que terminó un cambio. ¿Qué evidencia te gustaría ver antes de aceptarlo?</p>
+<textarea id="previa" placeholder="Escribe lo que pensarías hoy, incluso si es «todavía no sé»." required></textarea>
+<button>Empezar la comparación</button></form>
+<button type="button" class="sec" id="continuar" hidden>Continuar mi revisión</button>
+<p class="priv">Tus respuestas se conservan en este navegador. Puedes descargar una copia para compartirla tú mismo.</p>
+<div class="extra"><span>Unidad de electrónica</span><a href="circuito.html">Explorar la ley de Ohm</a></div>
+</section>
+<section id="lectura" hidden>
+<nav class="barra" aria-label="Lecturas"><button id="volver" class="sec">Inicio</button><button class="tab" id="tabA" aria-pressed="true">Leer A</button><button class="tab" id="tabB" aria-pressed="false">Leer B</button><button id="irvoto">Elegir</button></nav>
+<div class="line"><span id="roundinfo"></span> · <a id="ampliar" target="_blank" rel="noopener noreferrer">Abrir lectura a pantalla completa</a></div>
+<div class="hojas"><iframe id="hojaA" sandbox="allow-scripts" title="Explicación A"></iframe><iframe id="hojaB" sandbox="allow-scripts" title="Explicación B" hidden></iframe></div>
+</section>
+<section id="voto" hidden>
+<p class="kicker">Tu preferencia</p><h2>¿Cuál fue más clara?</h2><p id="roundvote"></p>
+<form id="eleccion"><fieldset><legend>Escoge una opción</legend><div class="opciones">
+<label><input type="radio" name="choice" value="A" required>A</label><label><input type="radio" name="choice" value="B">B</label><label><input type="radio" name="choice" value="Empate">Empate</label></div></fieldset>
+<label for="razon">¿Qué pasaje, figura o ejemplo influyó en tu elección?</label><textarea id="razon" required></textarea>
+<button>Guardar mi elección</button><button id="releer" class="sec" type="button">Volver a leer</button></form>
+</section>
+<section id="tarea" hidden>
+<p class="kicker">Transferencia · sin pistas</p><h2>Comprueba qué te llevas</h2>
+<p>Un agente reorganiza una biblioteca de películas. El número total de fichas coincide con el original. Una revisión detecta que dos películas distintas quedaron bajo el mismo identificador. El agente propone añadir «ten más cuidado» a las instrucciones.</p>
+<label for="aplicar">¿Qué añadirías al entorno, qué observarías y qué debería pasar si la comprobación falla?</label>
+<form id="transfer"><textarea required id="aplicar"></textarea><button>Guardar y contrastar</button></form>
+<button class="sec" id="soloVoto">Descargar mi voto y continuar después</button></section>
+<section id="cierre" hidden><p class="kicker">Revisión guardada en este dispositivo</p><h2>Tu elección y la prueba</h2><p id="resumen"></p>
+<details><summary>Contrastar mi razonamiento</summary><p>El total de fichas deja pasar una colisión. Un archivo sintético con dos títulos y sus identificadores esperados permite verificar identidad y unicidad, además del recuento. Al fallar, conviene mostrar el par en conflicto, detener la aceptación y repetir tras corregir. Otra propuesta sirve si usa evidencia que distingue el error y explica qué sucede con el resultado.</p></details>
+<details id="reveal"><summary>Ver los enfoques de las explicaciones</summary><p id="identidades"></p></details>
+<div class="acciones"><button id="descarga">Descargar mis respuestas</button><button id="otra" class="sec">Comparar la segunda pareja</button></div>
+<p><a id="repasoA" target="_blank" rel="noopener noreferrer">Releer A</a> · <a id="repasoB" target="_blank" rel="noopener noreferrer">Releer B</a></p>
+<p class="priv">Para una revisión independiente puedes compartir el JSON en Codex. La secuencia y las respuestas solo salen de este navegador si tú las compartes.</p>
+<div class="extra"><span>Otra disciplina</span><a href="circuito.html">Abrir la unidad de electrónica</a></div>
+<details id="retencion"><summary>Prueba diferida · entre 48 y 72 horas</summary><p id="plazo"></p><p>Un agente traduce un catálogo. Una vista previa muestra los cinco primeros productos en español. En el archivo entregado algunos precios aparecen asociados al producto equivocado. Propón una prueba con datos inventados, el criterio para aceptar y el mensaje que devolvería al agente si falla.</p>
+<form id="diferida"><label for="ret">Mi respuesta sin consultar las lecciones</label><textarea id="ret" required></textarea><button>Guardar prueba diferida</button></form></details></section>
+<p role="status" id="aviso"></p>
+</main><noscript>El comparador necesita JavaScript para conservar tu voto. Puedes leer <a href="hoja-1.html">una explicación</a> y <a href="hoja-2.html">la segunda</a>.</noscript>
+</body></html>

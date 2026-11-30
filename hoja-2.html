@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; media-src data:"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<title>Microlección</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f4ed;
+  --sheet: #fffdf7;
+  --ink: #172e30;
+  --muted: #425d59;
+  --edge: #687e77;
+  --line: #bcc7bd;
+  --green: #07554c;
+  --dark: #183e3a;
+  --wash: #e5eee5;
+  --amber: #773713;
+  --blush: #fff0df;
+  --focus: #064eb3;
+  --mono: ui-monospace, Consolas, "Liberation Mono", monospace;
+  --serif: Georgia, Cambria, "Times New Roman", serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+button, textarea, summary { font: inherit; }
+button, summary { touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+[tabindex="-1"]:focus { outline-offset: 4px; }
+[tabindex="-1"] { scroll-margin-block: 1.2rem; }
+.shell { max-width: 60rem; padding: 0 clamp(.875rem, 4vw, 2.6rem); margin: 0 auto; overflow-wrap: anywhere; }
+.mast { display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: 1rem 0 .85rem; border-bottom: 2px solid var(--ink); }
+.mast-name, .duration { display: inline-flex; align-items: center; gap: .55rem; }
+.mast-name { font-size: clamp(.95rem, 2.6vw, 1.12rem); letter-spacing: -.02em; }
+.duration { color: var(--muted); font: .9rem var(--mono); white-space: nowrap; }
+.mark { display: inline-block; width: 1.25rem; height: 1.05rem; flex: none; border: 2px solid var(--green); border-radius: 2px; box-shadow: 3px -3px 0 var(--paper), 4px -4px 0 var(--green); background: linear-gradient(var(--green),var(--green)) .19rem .2rem / .55rem 2px no-repeat; }
+.clock { width: .9rem; height: .9rem; border: 1.5px solid currentColor; border-radius: 50%; position: relative; }
+.clock::after { content: ""; position: absolute; left: 43%; top: 14%; width: .22rem; height: .31rem; border-left: 1.5px solid; border-bottom: 1.5px solid; }
+.trail { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .35rem; padding: 0; margin: .45rem 0 0; }
+.trail button { width: 100%; min-height: 44px; padding: .35rem .1rem; border: 0; border-bottom: 3px solid var(--line); color: var(--ink); background: transparent; text-align: center; font-size: .87rem; }
+.trail button:disabled { color: var(--muted); }
+.trail button[aria-current="step"] { border-color: var(--green); color: var(--green); font-weight: 750; }
+.trail button.available:hover { background: var(--wash); }
+main { min-width: 0; padding: clamp(1.15rem, 3.4vw, 2.5rem) 0 1.1rem; }
+h1, h2, h3, p, figure, blockquote, dl, dd, ol { margin: 0; }
+h1 { font: 600 clamp(2.1rem, 5.3vw, 3.85rem)/1.06 var(--serif); letter-spacing: -.042em; max-width: 24ch; text-wrap: balance; }
+h2, .question { font: 650 clamp(1.22rem, 2.8vw, 1.65rem)/1.24 var(--serif); letter-spacing: -.018em; text-wrap: pretty; }
+h3 { font-size: 1.03rem; line-height: 1.35; }
+p { max-width: 63ch; }
+.context, .kicker { font-weight: 750; font-size: .78rem; line-height: 1.4; letter-spacing: .045em; color: var(--muted); }
+.context { margin-bottom: .6rem; }
+.lead { margin-top: .85rem; font-size: clamp(1rem, 1.8vw, 1.13rem); line-height: 1.55; max-width: 58ch; }
+.hint { margin-top: .4rem; color: var(--muted); }
+.opening { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0,.84fr); gap: clamp(1.35rem, 4vw, 3rem); align-items: center; }
+.rule { margin-top: 1.1rem; border-left: 4px solid var(--green); padding: .25rem 0 .25rem .9rem; }
+.rule p { margin-top: .15rem; font-weight: 630; max-width: 36ch; }
+.attachment { align-self: center; padding: 1.12rem clamp(1rem, 3vw, 1.8rem) 1.65rem; border-radius: .45rem; color: var(--sheet); background-color: var(--dark); background-image: linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 18px 18px; }
+.attachment > figcaption { font-size: .83rem; font-weight: 650; margin-bottom: .9rem; }
+.receipt { position: relative; padding: 1.05rem 1.1rem .95rem; color: var(--ink); background: var(--sheet); box-shadow: 0 3px 0 rgba(0,0,0,.13); }
+.receipt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 6px; background: linear-gradient(135deg, var(--sheet) 25%, transparent 25%) 0 0 / 10px 10px repeat-x, linear-gradient(225deg, var(--sheet) 25%, transparent 25%) 0 0 / 10px 10px repeat-x; }
+.receipt h2 { margin: .4rem 0 .9rem; }
+.receipt dl { border-top: 1px dashed var(--edge); padding-top: .5rem; }
+.pair { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; padding: .18rem 0; }
+.pair dt { color: var(--muted); font-size: .9rem; }
+.pair dd { font-family: var(--mono); font-weight: 650; }
+.task, .field-group, .result-group { margin-top: clamp(1.35rem, 3vw, 2rem); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; }
+.btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .65rem; padding: .58rem 1rem; border: 1.5px solid var(--edge); border-radius: .4rem; background: var(--sheet); color: var(--ink); font-weight: 650; line-height: 1.3; text-align: center; }
+.btn[aria-pressed="true"] { background: var(--wash); color: var(--green); border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+.btn.forward::after { content: ""; width: .46em; height: .46em; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); }
+.btn.back::before { content: ""; width: .46em; height: .46em; border-bottom: 2px solid; border-left: 2px solid; transform: rotate(45deg); }
+.btn:disabled { background: #e9ece6; color: #4d635c; border-style: dashed; }
+@media (hover: hover) {
+  .btn:not(:disabled):hover { border-color: var(--green); background: var(--wash); color: var(--green); }
+  .btn.primary:not(:disabled):hover { background: #073e38; color: #fff; }
+}
+.feedback, .source-note, .comment, .ending { margin-top: 1rem; max-width: 66ch; border-radius: .3rem; }
+.feedback, .ending { background: var(--wash); border-left: 4px solid var(--green); padding: .85rem 1.05rem; }
+.feedback.attention { background: var(--blush); border-color: var(--amber); }
+.feedback p, .ending p, .source-note p { margin-top: .35rem; }
+.source-note { padding: .9rem 0 0; border-top: 1px solid var(--line); }
+.source-note h3 { color: var(--green); }
+.lab { margin-top: 1.25rem; }
+.switches { display: inline-flex; flex-wrap: wrap; gap: .3rem; padding: .2rem; margin-top: .6rem; background: #e0e6dd; border: 1px solid var(--edge); border-radius: .55rem; }
+.switches .btn { min-width: 6.1rem; border: 1px solid transparent; background: transparent; }
+.switches .btn[aria-pressed="true"] { color: #fff; background: var(--dark); box-shadow: none; border-color: var(--dark); }
+.board, .capture, .file { overflow: visible; border: 1px solid var(--edge); border-radius: .4rem; background: var(--sheet); }
+.board { margin-top: 1rem; }
+.board > figcaption, .capture > figcaption, .file > figcaption { padding: .65rem 1rem; font-weight: 700; font-size: .9rem; border-radius: .32rem .32rem 0 0; background: var(--dark); color: #fff; }
+.conditions { padding: .8rem 1rem; display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.8rem; row-gap: .5rem; border-bottom: 1px solid var(--edge); background: #edf0e7; }
+.conditions > div { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.conditions dt { color: var(--muted); font-size: .86rem; font-weight: 650; }
+.conditions dd { font-size: .96rem; font-weight: 650; }
+.codes { display: flex; flex-wrap: wrap; gap: .3rem; }
+.codes span { border: 1px solid var(--edge); border-radius: .25rem; padding: .06rem .35rem; background: var(--sheet); font: .9rem var(--mono); }
+.ledgers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.ledger { min-width: 0; padding: clamp(.65rem, 2.2vw, 1.15rem); }
+.ledger + .ledger { border-left: 1px solid var(--edge); }
+.ledger h3 { color: var(--muted); font-size: .91rem; font-weight: 700; }
+.total { margin: .25rem 0 .65rem; font-size: clamp(1.06rem, 2.3vw, 1.5rem); font-weight: 720; }
+.ledger.mismatch .total { color: var(--amber); }
+.ledger.corrected .total { color: var(--green); }
+.records { list-style: none; min-height: 5rem; padding: 0; background: repeating-linear-gradient(to bottom, transparent 0,transparent calc(2.5rem - 1px),var(--line) calc(2.5rem - 1px),var(--line) 2.5rem); }
+.records li { min-height: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; border-top: 1px solid var(--line); font: .94rem var(--mono); }
+.records li span { font-family: system-ui, sans-serif; font-size: .76rem; color: var(--muted); }
+.records li b { color: var(--ink); }
+.ledger.mismatch .records li:nth-child(2) { padding-left: .45rem; border-left: 3px solid var(--amber); background: var(--blush); }
+.ledger.pending { background: #eeefe8; }
+.ledger.pending p:last-child { color: var(--muted); font-size: .91rem; }
+.comment { border: 1px solid var(--edge); padding: .9rem 1.05rem; background: var(--sheet); }
+.comment blockquote { margin-top: .45rem; border-left: 3px solid var(--green); padding-left: .85rem; }
+.comment p { margin-top: .65rem; color: var(--muted); }
+.capture, .file { max-width: 29rem; }
+.capture-list { list-style: none; padding: .3rem .95rem; }
+.capture-list li { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; padding: .65rem 0; }
+.capture-list li + li { border-top: 1px solid var(--line); }
+.capture-list b { font-family: var(--mono); }
+.capture-list small { font-size: .88rem; color: var(--muted); margin-left: auto; }
+.check-icon { width: 1.02rem; height: 1.02rem; border: 1.5px solid var(--edge); border-radius: .15rem; position: relative; }
+.check-icon.on { background: var(--green); border-color: var(--green); }
+.check-icon.on::after { content: ""; position: absolute; width: .32rem; height: .57rem; top: .04rem; left: .28rem; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.field-group { max-width: 62ch; }
+.field-group label { display: block; }
+textarea { display: block; width: 100%; max-width: 100%; min-height: 6.1rem; margin-top: .55rem; padding: .75rem; resize: vertical; font-size: max(1rem,16px); line-height: 1.5; border: 1.5px solid var(--edge); border-radius: .35rem; background: #fff; color: var(--ink); }
+.draft { padding: .5rem 0 .55rem .9rem; margin-top: .5rem; border-left: 3px solid var(--edge); white-space: pre-wrap; overflow-wrap: anywhere; }
+.file-name { padding: .55rem 1rem .45rem; font: 650 1rem var(--mono); }
+.file-table { width: calc(100% - 2rem); margin: 0 1rem .65rem; border-collapse: collapse; text-align: left; }
+.file-table th, .file-table td { padding: .3rem .45rem; border-bottom: 1px solid var(--line); }
+.file-table th { background: var(--wash); color: var(--muted); font-size: .88rem; }
+.file-table td { font-family: var(--mono); }
+.empty { margin: 0 1rem .8rem; color: var(--muted); }
+.turn { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 1.3rem; }
+.foot { border-top: 1px solid var(--line); padding: .2rem 0 1.4rem; }
+details { max-width: 63ch; }
+summary { display: flex; align-items: center; gap: .6rem; width: fit-content; max-width: 100%; min-height: 46px; padding: .3rem .25rem; color: var(--green); font-weight: 670; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: .52rem; height: .52rem; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); flex: none; }
+details[open] > summary::before { transform: rotate(135deg); }
+.citation { margin: .2rem 0 .55rem; }
+.address { display: block; user-select: all; font: .9rem/1.5 var(--mono); color: var(--muted); }
+.reviews { margin-top: .65rem; }
+.reviews dl { margin: .25rem 0; }
+.reviews dt { font-weight: 700; }
+.reviews dd + dt { margin-top: .6rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 42rem) {
+  .opening { grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.1rem; }
+  .attachment, .capture, .file { width: 100%; max-width: 32rem; }
+}
+@media (max-width: 30rem) {
+  .actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  .actions .btn, .turn .btn { width: 100%; }
+  .mast { padding: .85rem 0 .65rem; }
+  .attachment { padding: .7rem 1.15rem 1.15rem; }
+  .attachment > figcaption { margin-bottom: .55rem; }
+  .conditions { gap: .5rem 1rem; padding: .6rem .7rem; }
+  .ledger h3 { min-height: 2.6em; }
+  .records li { gap: .36rem; font-size: .9rem; }
+}
+@media (forced-colors: active) {
+  .btn[aria-pressed="true"], .trail button[aria-current="step"] { outline: 2px solid Highlight; }
+  .check-icon.on { background: Highlight; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="mast">
+    <div class="mast-name"><span class="mark" aria-hidden="true"></span><strong id="topic"></strong></div>
+    <span class="duration"><span class="clock" aria-hidden="true"></span><span id="duration"></span></span>
+  </header>
+  <nav id="navigation"><ol class="trail" id="trail"></ol></nav>
+  <main id="lesson"></main>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  <footer class="foot"><details id="reference"></details></footer>
+</div>
+<script type="application/json" id="course-data">{"lang": "es", "title": "¿Aceptarías este cambio?", "topic": "Harness Engineering", "durationMinutes": 5, "objective": "Ante un cambio aparentemente correcto, identifica la evidencia que falta, diseña una comprobación repetible y devuelve al agente el resultado que necesita para continuar.", "source": {"label": "Fuente del caso documentado", "title": "Harness engineering", "publisher": "OpenAI", "author": "Ryan Lopopolo", "date": "11 de febrero de 2026", "url": "https://openai.com/index/harness-engineering/", "heading": "El entorno de trabajo del agente", "note": "El equipo de OpenAI diseñó el entorno de trabajo del agente. Mantuvo el conocimiento en el repositorio (los archivos del proyecto), hizo comprobables ciertas reglas y devolvió los resultados al agente para orientar la siguiente corrección. Ese trabajo es un ejemplo de harness engineering."}, "ui": {"duration": "5 min", "nav": "Etapas de la microlección", "back": "Volver", "choices": "Tu decisión", "response": "Sobre tu decisión", "sourceAddress": "Dirección del artículo", "retry": "Revisar mi decisión"}, "steps": [{"id": "entrega", "tab": "Entrega", "seconds": 55, "context": "Caso ficticio · Agenda de citas", "title": "¿Aceptarías este cambio?", "lead": "El agente, un programa al que encargaste modificar la agenda, dice que corrigió las reservas duplicadas. Probó el botón una vez y te envió este recibo.", "ruleLabel": "Regla de la agenda", "rule": "Cada solicitud debe dejar una sola reserva, aunque se envíe dos veces.", "receipt": {"caption": "Adjunto del agente", "kind": "Recibo en pantalla", "heading": "Reserva confirmada", "fields": [["Solicitud", "R-17"], ["Hora de la cita", "09:30"]]}, "prompt": "¿Qué demuestra el recibo?", "instruction": "Di en una frase qué sabes y qué te falta saber. Después, decide.", "choices": [{"id": "accept", "label": "Lo aceptaría", "response": "El recibo muestra lo que apareció en pantalla. Lo verías igual si un reintento guardara otra reserva. Falta contar las reservas después de repetir R-17."}, {"id": "inspect", "label": "Pediría una prueba", "response": "Pide el registro de reservas después de repetir R-17. Otra captura de «Reserva confirmada» dejaría la misma duda sobre cuántas reservas se guardaron."}], "next": "Probar la agenda"}, {"id": "prueba", "tab": "Prueba", "seconds": 80, "context": "Simulación · Agenda de citas", "title": "Sigue la misma solicitud", "setup": "En el proyecto ficticio, reglas/reservas.md contiene la regla de la agenda. Cada prueba empieza con la agenda vacía y cuenta las reservas guardadas para R-17. Tú eliges el número de envíos.", "control": "¿Cuántas veces enviarás R-17?", "runs": [{"id": "single", "label": "Una vez", "input": ["R-17"], "expected": ["R-17"], "received": ["R-17"], "corrected": ["R-17"]}, {"id": "repeat", "label": "Dos veces", "input": ["R-17", "R-17"], "expected": ["R-17"], "received": ["R-17", "R-17"], "corrected": ["R-17"]}], "diagram": {"caption": "Registro de la prueba", "input": "Envíos", "expect": "Esperado", "one": "reserva", "many": "reservas", "received": "Entrega recibida", "corrected": "Entrega corregida", "row": "Fila", "pendingTitle": "Sin ejecutar", "pending": "Falta devolver el resultado al agente."}, "prompt": "¿Qué harías con la entrega recibida?", "actions": [{"id": "accept", "label": "Aceptar la entrega"}, {"id": "return", "label": "Devolver el resultado"}], "feedback": {"single": {"accept": "Incluso una agenda que duplique los reintentos guardaría una fila con un solo envío. Repite R-17 para averiguar si aparece una segunda fila.", "return": "Todavía falta el resultado del reintento. Usa «Dos veces» con el mismo R-17 para obtener un registro que el agente pueda reproducir."}, "repeat": {"accept": "La segunda fila lleva el mismo R-17. Hay dos reservas para una solicitud. Esa diferencia basta para devolver esta entrega al agente.", "return": "Con la agenda vacía, envié R-17 dos veces. Esperaba una reserva y encontré dos. Corrige el reintento, repite esta prueba y adjunta el nuevo registro aquí."}}, "returnLabel": "Comentario devuelto al agente en su tarea", "rerun": "En la simulación, el agente corrige el cambio y repite la prueba desde la misma agenda vacía.", "conclusion": {"single": "Con un solo envío, ambas entregas guardan una reserva. Vuelve a «Dos veces» para ver qué justificó aceptar la corrección.", "repeat": "Con los mismos dos envíos, ahora queda una reserva. Puedes aceptar la corrección para este caso. Guarda la prueba en el repositorio y haz que su recuento llegue a la tarea del agente cada vez que cambie la agenda."}, "next": "Revisar otra entrega"}, {"id": "encargo", "tab": "Tu caso", "seconds": 130, "context": "Caso ficticio · Descarga de pedidos", "title": "Te toca revisar la descarga", "lead": "El archivo debe incluir todos los pedidos marcados y dejar fuera los demás. El agente dice que la descarga está lista y adjunta esta pantalla.", "preview": {"caption": "Pantalla que adjuntó el agente", "rows": [{"id": "P-12", "selected": true, "label": "Marcado"}, {"id": "P-19", "selected": false, "label": "Sin marcar"}]}, "planLabel": "¿Aceptarías la entrega? Diseña tu prueba.", "planHint": "En una o dos frases, indica qué evidencia falta, qué harías y qué resultado esperarías.", "confidence": "¿Podrías defender tu prueba?", "confHint": "Escribe tu prueba y elige una opción para ver la descarga de esta selección.", "levels": [{"id": "unsure", "label": "Tengo dudas", "review": "Señala en tu prueba el pedido que debe aparecer y el que debe quedar fuera. Si solo comprobaste uno, completa tu mensaje."}, {"id": "ready", "label": "Podría explicarla", "review": "Lee tu mensaje como si mañana tuvieras que ejecutar la prueba. ¿Podrías reconstruir la selección y decidir cuándo cerrar la tarea?"}], "file": {"caption": "Descarga simulada con esa selección", "name": "pedidos.csv", "column": "Pedido", "rows": ["P-12", "P-19"]}, "messageLabel": "¿Qué dejarías escrito en la tarea del agente?", "messageHint": "Contrasta lo esperado con lo observado. Pide una acción y dile qué evidencia debe devolver tras corregir.", "compare": "Contrastar mi mensaje", "exampleLabel": "Un mensaje que el agente puede usar", "example": "Con P-12 marcado y P-19 sin marcar, esperaba solo P-12 en el archivo. Encontré ambos. Ajusta la descarga, repite con esa selección y adjunta aquí las filas del nuevo archivo. Aceptaré si hay una única fila de datos con P-12.", "diagnosis": "Pedir otra captura de la pantalla comprobaría de nuevo la selección. La diferencia apareció en el archivo descargado.", "edit": "Ajustar mi respuesta", "next": "Revisar la corrección"}, {"id": "cierre", "tab": "Cierre", "seconds": 35, "context": "Caso ficticio · Segunda descarga", "title": "¿Cierras la tarea?", "lead": "El agente repite la descarga con P-12 marcado y P-19 sin marcar. Adjunta este nuevo archivo.", "file": {"caption": "Archivo tras la corrección", "name": "pedidos.csv", "column": "Pedido", "rows": [], "empty": "Sin filas de datos"}, "prompt": "P-19 ya no aparece. ¿Basta para aceptar?", "choices": [{"id": "accept", "label": "Cerrar la tarea", "response": "Mira también el pedido marcado. El archivo vacío deja fuera P-12. Vuelve a decidir teniendo en cuenta las dos filas de la selección."}, {"id": "return", "label": "Devolver al agente", "response": "Falta P-12. Puedes escribir en la tarea del agente «Esperaba una fila con P-12 y recibí cero. Corrige la descarga, repite con la misma selección y adjunta el archivo»."}], "principleTitle": "Cuándo aceptar", "principle": "Compara la evidencia con toda la regla. Si falta un dato, diseña la prueba que lo muestre. Si el resultado difiere, devuelve al agente la entrada, lo esperado y lo observado para que corrija y repita.", "reviewLabel": "Para recordarlo después", "reviews": [{"when": "Mañana", "task": "Sin mirar la lección, dicta el mensaje que devolverías por la reserva duplicada."}, {"when": "En una semana", "task": "Elige otra regla de un proyecto. Describe una prueba que detectaría si se incumple y qué resultado pedirías tras corregirla."}]}]}</script>
+<script>
+function startLesson(doc, frame) {
+  "use strict";
+  const byId = (id) => doc.getElementById(id);
+  const course = JSON.parse(byId("course-data").textContent);
+  const steps = course.steps;
+  const ui = course.ui;
+  const state = {
+    page: 0, firstDecision: null, run: "single", labAction: null, returned: false,
+    plan: "", confidence: null, message: "", compared: false, lastDecision: null
+  };
+
+  function element(tag, className, value) {
+    const node = doc.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function target(node, id) {
+    node.id = id;
+    node.tabIndex = -1;
+    return node;
+  }
+
+  function button(label, onClick, style) {
+    const control = element("button", "btn " + (style || ""), label);
+    control.type = "button";
+    control.addEventListener("click", onClick);
+    return control;
+  }
+
+  function group(label, style) {
+    const box = element("div", style || "actions");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", label);
+    return box;
+  }
+
+  function chosen(control, pressed) {
+    control.setAttribute("aria-pressed", String(pressed));
+    return control;
+  }
+
+  function sectionHeading(step, text) {
+    const box = element("header");
+    box.append(element("p", "context", step.context), target(element("h1", "", step.title), "heading"));
+    if (text) box.append(element("p", "lead", text));
+    return box;
+  }
+
+  function note(title, body, id, kind) {
+    const box = element("section", kind || "feedback");
+    box.append(target(element("h3", "", title), id), element("p", "", body));
+    return box;
+  }
+
+  function entry(label, value) {
+    const row = element("div", "pair");
+    row.append(element("dt", "", label), element("dd", "", value));
+    return row;
+  }
+
+  function receipt(data) {
+    const fig = element("figure", "attachment");
+    const paper = element("div", "receipt");
+    const fields = element("dl");
+    for (const pair of data.fields) fields.append(entry(pair[0], pair[1]));
+    paper.append(element("p", "kicker", data.kind), element("h2", "", data.heading), fields);
+    fig.append(element("figcaption", "", data.caption), paper);
+    return fig;
+  }
+
+  function decisionTask(step, value, onChoose) {
+    const task = element("section", "task");
+    task.append(target(element("h2", "", step.prompt), step.id + "-choices"));
+    if (step.instruction) task.append(element("p", "hint", step.instruction));
+    const actions = group(ui.choices);
+    for (const option of step.choices) {
+      const control = button(option.label, () => onChoose(option));
+      actions.append(chosen(control, value === option.id));
+    }
+    task.append(actions);
+    return task;
+  }
+
+  function firstPage(main, step) {
+    const intro = sectionHeading(step, step.lead);
+    const rule = element("aside", "rule");
+    rule.append(element("span", "kicker", step.ruleLabel), element("p", "", step.rule));
+    intro.append(rule);
+    const opening = element("div", "opening");
+    opening.append(intro, receipt(step.receipt));
+    main.append(opening, decisionTask(step, state.firstDecision, (option) => {
+      state.firstDecision = option.id;
+      paint("initial-response");
+    }));
+    const answer = step.choices.find((option) => option.id === state.firstDecision);
+    if (answer) {
+      main.append(note(ui.response, answer.response, "initial-response"));
+      main.append(note(course.source.heading, course.source.note, "source-note", "source-note"));
+    }
+  }
+
+  function quantity(items, labels) {
+    return items.length + " " + (items.length === 1 ? labels.one : labels.many);
+  }
+
+  function ledger(title, items, labels, style) {
+    const box = element("section", "ledger " + style);
+    box.append(element("h3", "", title));
+    if (!items) {
+      box.append(element("p", "total", labels.pendingTitle), element("p", "", labels.pending));
+      return box;
+    }
+    box.append(element("p", "total", quantity(items, labels)));
+    const rows = element("ol", "records");
+    rows.setAttribute("aria-label", title);
+    items.forEach((code, index) => {
+      const row = element("li");
+      row.append(element("span", "", labels.row + " " + (index + 1)), element("b", "", code));
+      rows.append(row);
+    });
+    box.append(rows);
+    return box;
+  }
+
+  function register(run, labels) {
+    const fig = element("figure", "board");
+    const caption = target(element("figcaption", "", labels.caption), "register");
+    const inputs = element("div");
+    const codes = element("dd", "codes");
+    for (const code of run.input) codes.append(element("span", "", code));
+    inputs.append(element("dt", "", labels.input), codes);
+    const expected = entry(labels.expect, quantity(run.expected, labels));
+    const conditions = element("dl", "conditions");
+    conditions.append(inputs, expected);
+    const outputs = element("div", "ledgers");
+    const mismatch = run.received.length !== run.expected.length ||
+      run.received.some((code, index) => code !== run.expected[index]);
+    outputs.append(
+      ledger(labels.received, run.received, labels, mismatch ? "mismatch" : ""),
+      ledger(labels.corrected, state.returned ? run.corrected : null, labels, state.returned ? "corrected" : "pending")
+    );
+    fig.append(caption, conditions, outputs);
+    return fig;
+  }
+
+  function announceRegister(run, labels) {
+    const summary = [labels.input + " " + run.input.join(", "), labels.expect + " " + quantity(run.expected, labels),
+      labels.received + " " + quantity(run.received, labels)];
+    if (state.returned) summary.push(labels.corrected + " " + quantity(run.corrected, labels));
+    byId("announcement").textContent = summary.join(". ") + ".";
+  }
+
+  function labPage(main, step) {
+    main.append(sectionHeading(step, step.setup));
+    const lab = element("section", "lab");
+    lab.append(element("h2", "", step.control));
+    const switches = group(step.control, "switches");
+    const run = step.runs.find((item) => item.id === state.run);
+    for (const item of step.runs) {
+      const control = button(item.label, () => {
+        state.run = item.id;
+        state.labAction = null;
+        paint("run-" + item.id, true);
+        announceRegister(item, step.diagram);
+      });
+      control.id = "run-" + item.id;
+      switches.append(chosen(control, item.id === state.run));
+    }
+    lab.append(switches, register(run, step.diagram));
+    main.append(lab);
+
+    if (!state.returned) {
+      const task = element("section", "task");
+      const actions = group(step.prompt);
+      for (const action of step.actions) {
+        actions.append(button(action.label, () => {
+          state.labAction = action.id;
+          if (state.run === "repeat" && action.id === "return") {
+            state.returned = true;
+            paint("register");
+            announceRegister(run, step.diagram);
+          } else {
+            paint("lab-response");
+          }
+        }));
+      }
+      task.append(element("h2", "", step.prompt), actions);
+      main.append(task);
+      if (state.labAction) {
+        main.append(note(ui.response, step.feedback[state.run][state.labAction], "lab-response", "feedback attention"));
+      }
+      return;
+    }
+
+    if (state.run === "repeat") {
+      const returned = element("section", "comment");
+      returned.append(element("h3", "", step.returnLabel), element("blockquote", "", step.feedback.repeat.return),
+        element("p", "", step.rerun));
+      main.append(returned);
+    }
+    const conclusion = element("p", "feedback", step.conclusion[state.run]);
+    main.append(conclusion);
+  }
+
+  function selection(data) {
+    const fig = element("figure", "capture");
+    const list = element("ul", "capture-list");
+    for (const item of data.rows) {
+      const row = element("li");
+      const icon = element("span", "check-icon" + (item.selected ? " on" : ""));
+      icon.setAttribute("aria-hidden", "true");
+      row.append(icon, element("b", "", item.id), element("small", "", item.label));
+      list.append(row);
+    }
+    fig.append(element("figcaption", "", data.caption), list);
+    return fig;
+  }
+
+  function fileView(data) {
+    const fig = element("figure", "file");
+    const table = element("table", "file-table");
+    table.setAttribute("aria-label", data.name);
+    const head = element("thead");
+    const row = element("tr");
+    const column = element("th", "", data.column);
+    column.scope = "col";
+    row.append(column);
+    head.append(row);
+    const body = element("tbody");
+    for (const value of data.rows) {
+      const record = element("tr");
+      record.append(element("td", "", value));
+      body.append(record);
+    }
+    table.append(head, body);
+    fig.append(target(element("figcaption", "", data.caption), "file-caption"),
+      element("p", "file-name", data.name), table);
+    if (!data.rows.length) fig.append(element("p", "empty", data.empty));
+    return fig;
+  }
+
+  function writingField(key, title, hint, onEdit) {
+    const section = element("div", "field-group");
+    const label = element("label", "question", title);
+    label.htmlFor = key;
+    const help = element("p", "hint", hint);
+    help.id = key + "-hint";
+    const field = element("textarea");
+    field.id = key;
+    field.rows = 3;
+    field.value = state[key];
+    field.autocomplete = "off";
+    field.spellcheck = false;
+    field.setAttribute("aria-describedby", help.id);
+    field.addEventListener("input", () => {
+      state[key] = field.value;
+      onEdit();
+    });
+    section.append(label, help, field);
+    return section;
+  }
+
+  function readDraft(label, value) {
+    const section = element("section", "field-group");
+    section.append(element("h2", "", label), element("p", "draft", value));
+    return section;
+  }
+
+  function transferPage(main, step) {
+    const intro = element("div", "opening");
+    intro.append(sectionHeading(step, step.lead), selection(step.preview));
+    main.append(intro);
+    if (!state.confidence) {
+      const controls = [];
+      const update = () => {
+        for (const control of controls) control.disabled = !state.plan.trim();
+      };
+      const field = writingField("plan", step.planLabel, step.planHint, update);
+      const confidence = element("section", "task");
+      const actions = group(step.confidence);
+      for (const level of step.levels) {
+        const control = button(level.label, () => {
+          if (!state.plan.trim()) return;
+          state.confidence = level.id;
+          paint("file-caption");
+        });
+        controls.push(control);
+        actions.append(control);
+      }
+      update();
+      confidence.append(element("h2", "", step.confidence), element("p", "hint", step.confHint), actions);
+      main.append(field, confidence);
+      return;
+    }
+
+    main.append(readDraft(step.planLabel, state.plan));
+    const result = element("div", "result-group");
+    result.append(fileView(step.file));
+    main.append(result);
+    if (!state.compared) {
+      const compare = button(step.compare, () => {
+        if (!state.message.trim()) return;
+        state.compared = true;
+        paint("model");
+      }, "primary");
+      const update = () => { compare.disabled = !state.message.trim(); };
+      main.append(writingField("message", step.messageLabel, step.messageHint, update));
+      update();
+      const actions = element("div", "actions");
+      actions.append(compare);
+      main.append(actions);
+      return;
+    }
+
+    main.append(readDraft(step.messageLabel, state.message));
+    const model = element("section", "comment");
+    const level = step.levels.find((item) => item.id === state.confidence);
+    model.append(target(element("h2", "", step.exampleLabel), "model"), element("blockquote", "", step.example),
+      element("p", "", step.diagnosis), element("p", "", level.review));
+    const actions = element("div", "actions");
+    actions.append(button(step.edit, () => {
+      state.confidence = null;
+      state.compared = false;
+      state.lastDecision = null;
+      paint("plan");
+    }));
+    model.append(actions);
+    main.append(model);
+  }
+
+  function reviewLater(step) {
+    const box = element("details", "reviews");
+    const tasks = element("dl");
+    for (const review of step.reviews) tasks.append(element("dt", "", review.when), element("dd", "", review.task));
+    box.append(element("summary", "", step.reviewLabel), tasks);
+    return box;
+  }
+
+  function exitPage(main, step) {
+    const intro = element("div", "opening");
+    intro.append(sectionHeading(step, step.lead), fileView(step.file));
+    main.append(intro, decisionTask(step, state.lastDecision, (option) => {
+      state.lastDecision = option.id;
+      paint("exit-response");
+    }));
+    const answer = step.choices.find((option) => option.id === state.lastDecision);
+    if (!answer) return;
+    const done = answer.id === "return";
+    main.append(note(ui.response, answer.response, "exit-response", done ? "feedback" : "feedback attention"));
+    if (done) {
+      main.append(note(step.principleTitle, step.principle, "principle", "ending"), reviewLater(step));
+    } else {
+      const retry = element("div", "actions");
+      retry.append(button(ui.retry, () => {
+        state.lastDecision = null;
+        paint(step.id + "-choices");
+      }));
+      main.append(retry);
+    }
+  }
+
+  function openTo(index) {
+    if (index === 0) return true;
+    if (index === 1) return Boolean(state.firstDecision);
+    if (index === 2) return state.returned;
+    return state.compared;
+  }
+
+  function go(index) {
+    if (index < 0 || index >= steps.length || !openTo(index)) return;
+    state.page = index;
+    paint("heading", true);
+    frame.scrollTo(0, 0);
+  }
+
+  function paintTrail() {
+    const trail = byId("trail");
+    trail.replaceChildren();
+    steps.forEach((step, index) => {
+      const item = element("li");
+      const control = button(step.tab, () => go(index));
+      control.disabled = !openTo(index);
+      control.className = control.disabled ? "" : "available";
+      if (state.page === index) control.setAttribute("aria-current", "step");
+      item.append(control);
+      trail.append(item);
+    });
+  }
+
+  function paint(focusId, keepScroll) {
+    paintTrail();
+    const main = byId("lesson");
+    main.replaceChildren();
+    byId("announcement").textContent = "";
+    const step = steps[state.page];
+    const pages = [firstPage, labPage, transferPage, exitPage];
+    pages[state.page](main, step);
+    const turn = element("div", "turn");
+    if (state.page > 0) turn.append(button(ui.back, () => go(state.page - 1), "back"));
+    if (step.next && openTo(state.page + 1)) {
+      turn.append(button(step.next, () => go(state.page + 1), "primary forward"));
+    }
+    if (turn.childElementCount) main.append(turn);
+    if (focusId) byId(focusId).focus({preventScroll: Boolean(keepScroll)});
+  }
+
+  doc.documentElement.lang = course.lang;
+  doc.title = course.topic + " · " + course.title;
+  byId("topic").textContent = course.topic;
+  byId("duration").textContent = ui.duration;
+  byId("navigation").setAttribute("aria-label", ui.nav);
+  const source = course.source;
+  const citation = element("p", "citation");
+  citation.append(element("cite", "", source.title), doc.createTextNode(". " + [source.author, source.publisher, source.date].join(", ") + "."));
+  const address = element("span", "address", source.url);
+  byId("reference").append(element("summary", "", source.label), citation, element("p", "kicker", ui.sourceAddress), address);
+  paint();
+}
+startLesson(document, window);
+</script>
+</body>
+</html>
