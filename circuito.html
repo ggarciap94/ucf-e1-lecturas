@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; media-src data:"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Qué cambia la corriente?</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #24343d;
+  --muted: #52626b;
+  --paper: #f7f9f7;
+  --card: #ffffff;
+  --line: #dbe5e1;
+  --blue: #245880;
+  --teal: #206757;
+  --amber: #86500e;
+  --blue-wash: #eef5fc;
+  --mint-wash: #eef8f2;
+  --amber-wash: #fff7e7;
+  --reading-width: 88ch;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--blue); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:hover { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.skip-link { position: absolute; top: .5rem; left: 1rem; transform: translateY(-180%); padding: .5rem; background: white; z-index: 10; }
+.skip-link:focus { transform: none; }
+header { padding: 3rem max(5vw, 1.25rem) 2.5rem; text-align: center; background: linear-gradient(115deg, var(--mint-wash), var(--blue-wash)); border-bottom: 1px solid var(--line); }
+h1 { max-width: 1000px; margin: 0 auto; font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+.guided-hours { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
+.course-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 1.5rem; max-width: 1800px; margin: auto; padding: 2rem 1.5rem 5rem; }
+aside, main { min-width: 0; }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; font-size: .87rem; line-height: 1.5; padding: 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; scrollbar-gutter: stable; }
+nav h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; margin: 1.6rem 0 .6rem; }
+nav ol, nav ul { padding-left: 1.2rem; }
+nav li { margin: .25rem 0; }
+nav li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+nav .section-links { list-style: none; padding: 0; }
+nav .section-links ul { list-style: disc; }
+nav summary { font-weight: 650; }
+nav a { display: inline-block; padding: .3rem .2rem; border-radius: 5px; text-decoration: none; }
+nav a:hover { text-decoration: underline; background: var(--mint-wash); }
+section, article, figure { scroll-margin-top: 1.5rem; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.25; letter-spacing: -.025em; margin: 0 0 1.1rem; }
+h3 { font-size: 1.25rem; line-height: 1.35; margin-top: 1.8rem; }
+h4, h5, h6 { line-height: 1.4; margin-top: 1.6rem; }
+p { margin: .7rem 0 1rem; }
+main > section { margin: 0 0 2rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2rem clamp(1.3rem, 3vw, 2.5rem); box-shadow: 0 3px 14px #24343d04; }
+main p, .lesson > div, .lesson > details, .supporting-guide > ul, .supporting-guide > ol { max-width: var(--reading-width); }
+main > section:target, article:target, figure:target { border-color: var(--teal); }
+.course-subtitle { color: var(--muted); }
+.lesson > div, .lesson > details { margin: 1.15rem 0; }
+.lesson > .how-it-works { max-width: none; }
+.how-it-works > ul, .how-it-works > ol { max-width: var(--reading-width); }
+.lesson > div > strong, .lesson > details > summary { color: var(--ink); }
+.lesson .lesson-outcome { border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+.lesson .worked-example, .lesson .exercise, .lesson .answer-key, .lesson .warning { border-left: 3px solid var(--blue); border-radius: 6px; padding: .85rem 1.1rem; background: var(--blue-wash); }
+.lesson .exercise, .lesson .answer-key { border-color: var(--teal); background: var(--mint-wash); }
+.lesson .warning { border-color: var(--amber); background: var(--amber-wash); }
+.lesson .lesson-visuals { padding-top: .5rem; border-top: 1px solid var(--line); }
+summary { cursor: pointer; }
+details > summary { padding: .35rem 0; }
+code { font: .88em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--blue-wash); border-radius: 3px; padding: .1em .3em; overflow-wrap: anywhere; }
+pre { margin: 1rem 0; padding: 1rem; background: #f4f7f9; border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-width: 100%; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.table-scroll { width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .75rem .85rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 100px; }
+th { background: var(--blue-wash); font-weight: 650; }
+tbody tr:last-child td { border-bottom: 0; }
+.course-contract { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.course-contract > div { border-top: 3px solid var(--teal); padding: .4rem .4rem 0; }
+.course-contract h3 { margin-top: .5rem; }
+.lab, .supporting-guide { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.lab h3, .supporting-guide > h3 { margin-top: .5rem; }
+.lab-guide { display: block; }
+.lab-guide-section { margin: 1.5rem 0; }
+.lab-guide-section h4 { font-size: 1.1rem; color: var(--teal); margin-bottom: .5rem; }
+.practice-links, .lab-lessons { border-left: 3px solid var(--teal); padding-left: 1rem; }
+.lab-scope { display: inline-block; margin-top: 0; padding: .1rem .6rem; border-radius: 20px; color: var(--teal); background: var(--mint-wash); font-size: .85rem; }
+.lab-source { margin-top: 1.2rem; border: 1px solid var(--line); padding: .65rem 1rem; border-radius: 8px; }
+.lab-source > summary { color: var(--blue); overflow-wrap: anywhere; }
+.optional-study { margin-top: 1.5rem; padding-top: .25rem; border-top: 1px solid var(--line); }
+figure { margin: 1.5rem 0 2rem; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; background: white; min-width: 0; width: 100%; }
+svg { display: block; width: 100%; max-width: 100%; height: auto; font: 18px Arial, Helvetica, sans-serif; color: var(--ink); fill: var(--ink); }
+svg .diagram-label { font-size: 15px; }
+svg .diagram-small { font-size: 13px; }
+.overview-diagram svg rect, .overview-diagram svg .diagram-shape { fill: var(--blue-wash); stroke: var(--blue); stroke-width: 2; }
+.overview-diagram svg .arrows { stroke: var(--teal); stroke-width: 3; }
+.overview-diagram svg .axes, .overview-diagram svg .timeline { stroke: var(--blue); stroke-width: 3; }
+.overview-diagram svg .roofline { fill: none; stroke: var(--amber); stroke-width: 5; }
+.overview-diagram svg .diagram-note { font-size: 15px; fill: var(--muted); }
+.overview-diagram svg .exposed { fill: var(--amber-wash); stroke: var(--amber); }
+figcaption { padding: .8rem .4rem .25rem; font-size: .92rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 1rem .4rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 950px) {
+  .course-layout { grid-template-columns: 1fr; padding: 1rem 1rem 3rem; gap: 1.5rem; }
+  nav { position: static; max-height: none; }
+  nav > details > ol { columns: 2; column-gap: 2rem; }
+  nav li { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  header { padding: 2.3rem 1.2rem 2rem; }
+  .course-layout { padding: 1rem .65rem 3rem; }
+  main > section { padding: 1.2rem 1rem; }
+  nav > details > ol { columns: 1; }
+  .course-contract { grid-template-columns: 1fr; }
+  h2 { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { background: white; font-size: 11pt; }
+  .course-layout { display: block; padding: 0; }
+  aside, .skip-link { display: none; }
+  header { padding: 1rem; }
+  main > section { border: 0; padding: 0; box-shadow: none; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+:root{--paper:#f6f7f2;--ink:#193834;--teal:#17664b;--reading-width:72ch}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+header{background:#143e35;color:#fff;text-align:left;padding:2.4rem max(calc((100vw - 70rem)/2),5vw)}
+header h1{margin:0;font-family:Georgia,serif;font-weight:500}
+.guided-hours{color:#d5e6df}.course-layout{max-width:75rem;grid-template-columns:minmax(11rem,15rem) minmax(0,1fr)}
+.instrumento{border:1px solid #bed5c8;background:#f0f5ed;border-radius:.8rem;padding:clamp(.65rem,2vw,1.2rem)}
+.instrumento fieldset{border:0;padding:0;margin:0;min-width:0}.instrumento legend{font-weight:700;margin-bottom:.65rem}
+button{border:1px solid #2f6e56;background:white;color:#145139;border-radius:.45rem;min-height:44px;padding:.5rem .75rem;font:inherit;cursor:pointer;margin:.15rem .12rem .15rem 0}
+button:hover{background:#dceee2}button:focus-visible,input:focus-visible{outline:3px solid #9d430e}
+.mandos{display:grid;gap:.2rem}.mandos label{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#17664b}.pantalla{padding:.8rem;background:#143e35;color:white;border-radius:.45rem}.pantalla output{padding-left:.5rem;font-weight:700;font-size:1.35em}
+.grafica svg,#circuito svg{max-width:34rem;margin:auto}.grafica{margin:.55rem 0}.grafica figcaption{color:#334d46}
+summary{min-height:44px}.lab-guide-section details{border-left:3px solid #a35224;padding-left:.8rem}
+@media(max-width:950px){.course-layout{grid-template-columns:1fr}.course-layout aside{margin:0}.course-layout nav{padding:.45rem .8rem}.course-layout nav ol,.course-layout nav ul{margin:0}nav a{min-height:44px}}
+@media(max-width:600px){.course-layout{padding:.75rem .55rem 2rem;gap:.6rem}main>section{padding:1rem .8rem}header{padding:1.4rem 1rem}#circuito,.grafica{padding:.35rem}}
+
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir a la unidad</a>
+<header>
+  <h1>¿Qué cambia la corriente?</h1>
+  <p class="guided-hours">Unidad de electrónica · 12 minutos estimados</p>
+</header>
+<div class="course-layout">
+  <aside>
+    <nav aria-label="Navegación de la unidad">
+      <details>
+        <summary>Contenido</summary>
+        <ul class="section-links">
+          <li><a href="#orientation">Antes de empezar</a></li>
+        </ul>
+        <h2>Lección</h2>
+        <ol>
+<li><a href="#lesson-01">Voltaje, resistencia y corriente</a></li>
+        </ol>
+        <h2>Laboratorio</h2>
+        <ul>
+<li><a href="#lab-01">Un cambio a la vez</a></li>
+        </ul>
+        <ul class="section-links">
+          <li><a href="#next-steps">Para seguir</a></li>
+          <li><a href="#glossary">Glosario</a></li>
+          <li><a href="#references">Referencias</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <section id="orientation"><h2>Antes de empezar</h2>
+<p><strong>Antes de tocar los mandos.</strong> Una pila ideal mantiene 6 voltios en los extremos de una pieza. Cambias la pieza por otra con el doble de resistencia. ¿Circulará más carga por segundo, menos o la misma? Haz una predicción mental y guarda tu razón. Si ya puedes justificarla con unidades, <a href="#lab-01">pruébala en el laboratorio</a>.</p>
+    </section>
+<section class="lesson" id="lesson-01">
+  <h2>1. Voltaje, resistencia y corriente</h2>
+  <div class="lesson-outcome">
+    <h3>Objetivo</h3>
+    <p>Dadas dos configuraciones de un circuito, podrás anticipar cuál conduce mayor corriente, calcular cuántos miliamperios circulan y señalar qué debe mantenerse fijo para atribuir el cambio a una sola causa.</p>
+  </div>
+  <div class="how-it-works">
+    <h3>Cómo funciona</h3>
+    <p>Un <strong>circuito cerrado</strong> tiene un camino continuo para la carga. La <strong>corriente</strong> mide cuánta carga atraviesa una sección del camino cada segundo. La representamos con la letra <strong>I</strong> y la medimos en <strong>amperios (A)</strong>. En nuestro circuito de un solo lazo, en estado estable, la misma corriente pasa por cada sección: la carga que entra en la pieza por segundo también sale de ella.</p>
+<p>El <strong>voltaje</strong> es una diferencia de potencial entre dos puntos. Indica la energía transferida por unidad de carga entre ellos; se mide en <strong>voltios (V)</strong>. En la figura, los extremos del resistor están conectados a los dos terminales de la fuente por cables ideales. Por eso, la diferencia de potencial entre esos extremos tiene la misma magnitud que la de la fuente.</p>
+<figure id="circuito">
+<svg viewBox="0 0 410 225" role="img" aria-labelledby="diagrama-t diagrama-d">
+<title id="diagrama-t">Voltaje entre dos puntos y corriente en un lazo</title><desc id="diagrama-d">Una batería ideal de 6 V está unida por cables a los extremos de un resistor de 200 ohmios. Una flecha muestra la corriente convencional que entra por el extremo de mayor potencial.</desc>
+<g fill="none" stroke="#234743" stroke-width="4" stroke-linejoin="round">
+<path d="M73 108 V64 H187 M275 64 H341 V165 H73 V126"/>
+<path d="M49 108 H97 M61 126 H85"/>
+<rect x="187" y="51" width="88" height="26" fill="#e0f2eb"/>
+</g>
+<g fill="#ad4a14"><circle cx="171" cy="64" r="6"/><circle cx="291" cy="64" r="6"/></g>
+<g stroke="#ad4a14" stroke-width="2" fill="none"><path d="M171 84 V94 H291 V84"/></g>
+<g font-size="18" text-anchor="middle" fill="#244340"><text x="231" y="35">200 Ω</text><text x="231" y="119">6 V entre extremos</text><text x="30" y="98">+</text><text x="30" y="143">−</text><text x="75" y="201">Fuente · 6 V</text></g>
+<g fill="#176958"><path d="M113 57 H145 V51 L159 61 L145 71 V65 H113 Z"/><text x="128" y="40" text-anchor="middle" font-size="16">I</text></g>
+</svg><figcaption>Los dos puntos cobrizos delimitan el voltaje del resistor. La flecha verde indica el sentido convencional de la corriente. El camino de retorno cierra el circuito.</figcaption></figure>
+
+<p>El <strong>resistor</strong> es la pieza; su <strong>resistencia</strong>, medida en <strong>ohmios (Ω)</strong>, expresa cuánto voltaje necesita por cada amperio que conduce. Para un resistor <strong>óhmico</strong>, la razón entre voltaje y corriente permanece constante en las condiciones estudiadas. La relación entre magnitudes se escribe <strong>V = I × R</strong>. Para buscar corriente divide el voltaje entre la resistencia: <strong>I = V / R</strong>.</p>
+<p><strong>Cuenta resuelta.</strong> Si hacen falta 200 V por cada amperio (R = 200 Ω) y tenemos 6 V, circulan 6 / 200 = 0,030 A. Un amperio contiene 1000 miliamperios (mA), de modo que son <strong>30 mA</strong>. Con 400 Ω y los mismos 6 V, el cociente baja a 0,015 A, o <strong>15 mA</strong>. Multiplica de vuelta para comprobarlo: 0,015 A × 400 Ω = 6 V.</p>
+<p><strong>¿Y si cambian las dos cosas?</strong> A 12 V y 400 Ω vuelven a circular 30 mA. Se duplicaron numerador y denominador; el cociente permaneció igual. Para decidir si aumentar la resistencia redujo la corriente en una prueba, compara estados con el mismo voltaje.</p>
+  </div>
+  <div class="practice-links">
+    <h3>Práctica</h3>
+    <p><a href="#lab-01">Abre el laboratorio «Un cambio a la vez»</a>. Primero predice qué ocurre al duplicar la resistencia. Después diseña una configuración que cumpla un límite de corriente y busca una observación que cuestione el modelo.</p>
+  </div>
+  <div class="mental-model">
+    <h3>Modelo mental</h3>
+    <p>Imagina una gráfica con voltaje horizontal y corriente vertical. Para un resistor óhmico fijo es una recta que pasa por el origen. Mantener la pieza y subir el voltaje desplaza el punto sobre esa recta. Aumentar la resistencia hace la recta menos inclinada: a igual voltaje, hay menos corriente.</p>
+  </div>
+</section>
+
+    <section id="practical-work"><h2>Laboratorio</h2>
+<article class="lab" id="lab-01"><h3>Un cambio a la vez</h3><p>En este laboratorio simulado trabajarás con la misma fuente y dos resistores. Tu observación será un par de valores de voltaje y corriente. Comprueba si los cambios encajan con una sola resistencia y decide dónde deja de ser útil esa explicación.</p><div class="lab-guide-section"><h4>Antes de empezar</h4><p>Usa un navegador o papel y lápiz. El modelo supone una fuente que conserva el voltaje elegido, cables ideales y resistencia constante durante cada medida. Las cantidades son magnitudes positivas con sentido de corriente convencional desde el terminal positivo por el resistor hasta el negativo.</p></div><div class="lab-guide-section"><h4>Qué representa cada control</h4><p>El control de voltaje elige la posición horizontal. El de resistencia selecciona la inclinación de la recta. El punto muestra el par de valores calculados. La zona alta de la gráfica indica que atraviesa el resistor más carga por segundo. Mantén una entrada fija para investigar la otra.</p></div><div class="lab-guide-section"><h4>Haz tu predicción</h4><p>Toma como referencia <strong>6 V, 200 Ω y 30 mA</strong>. Antes de pasar a <strong>400 Ω con el mismo voltaje</strong>, elige qué esperas. Tras comprobar tu predicción, mueve un solo mando y explica el desplazamiento del punto.</p>
+<section class="instrumento" aria-label="Simulador de la ley de Ohm" id="simulador" hidden>
+<fieldset id="pregunta"><legend>Al pasar de 200 a 400 Ω, la corriente…</legend>
+<button type="button" data-choice="menor">Baja a la mitad</button> <button type="button" data-choice="igual">Queda igual</button> <button type="button" data-choice="mayor">Se duplica</button>
+</fieldset>
+<p id="feedback" aria-live="polite"></p>
+<div id="panel" hidden>
+<div class="mandos"><label for="voltaje">Voltaje <strong id="voltaje-valor">6 V</strong></label><input id="voltaje" type="range" min="0" max="12" step="1" value="6">
+<label for="resistencia">Resistencia <strong id="resistencia-valor">400 Ω</strong></label><input id="resistencia" type="range" min="200" max="600" step="200" value="400"></div>
+<p class="pantalla">Corriente <output id="corriente" for="voltaje resistencia">15 mA</output></p>
+<figure class="grafica"><svg viewBox="0 0 330 190" role="img" aria-labelledby="plot-t plot-d">
+<title id="plot-t">Corriente frente a voltaje</title><desc id="plot-d">La recta muestra la relación para la resistencia seleccionada. El punto representa la configuración actual.</desc>
+<g stroke="#c3d6cf" stroke-width="1"><path d="M47 24 H297 M47 85 H297 M172 24 V146 M297 24 V146"/></g>
+<g fill="none" stroke="#3b514e" stroke-width="1.5"><path d="M47 22 V146 H300"/></g>
+<g font-size="13" fill="#364e49"><text x="10" y="14">I (mA)</text><text x="20" y="29">60</text><text x="20" y="89">30</text><text x="26" y="150">0</text><text x="43" y="165">0</text><text x="169" y="165">6</text><text x="290" y="165">12</text><text x="222" y="183">Voltaje (V)</text></g>
+<path id="recta" d="M47 146 L297 85" fill="none" stroke="#247859" stroke-width="4"/>
+<path id="guias" stroke="#9f4c16" stroke-dasharray="4 4" fill="none" d="M47 115.5 H172 V146"/>
+<circle id="punto" cx="172" cy="115.5" r="6.5" fill="#a34811" stroke="#fff" stroke-width="2"/>
+</svg><figcaption id="lectura" aria-live="polite">El punto muestra 6 V y 15 mA en la recta de 400 Ω.</figcaption></figure><button type="button" id="reiniciar">Repetir la predicción inicial</button>
+</div></section>
+<noscript><p>Ejercicio en papel: compara 6 V con 200 Ω, 6 V con 400 Ω y 12 V con 400 Ω. Predice y luego abre la solución siguiente.</p></noscript></div><div class="lab-guide-section"><h4>Comprueba tus resultados</h4><p>A 6 V, los estados de 200 Ω y 400 Ω deben indicar 30 mA y 15 mA, respectivamente. Mantén ahora 400 Ω y compara 6 V con 12 V. Anticipa el resultado antes de mover el mando.</p>
+<details><summary>Comprobar el segundo cambio</summary><p>Con 400 Ω, 6 V dan 15 mA y 12 V dan 30 mA. Te moviste sobre una misma recta: la resistencia siguió siendo 400 Ω. Con 200 Ω a 12 V se leerían 60 mA, sobre una recta más inclinada.</p></details></div><div class="lab-guide-section"><h4>Investiga dos casos nuevos</h4><p><strong>Tu decisión de diseño.</strong> Una fuente de 9 V alimenta un resistor de una caja de prueba. Quieres la mayor corriente posible sin pasar de <strong>25 mA</strong>. Hay piezas de <strong>200, 400 y 600 Ω</strong>. Elige una antes de tocar los mandos. ¿Cómo descartarías las otras dos?</p>
+<details><summary>Contrastar la decisión de diseño</summary><p>El límite equivale a 0,025 A. La resistencia mínima teórica es 9 / 0,025 = 360 Ω. Con las tres piezas circularían 45, 22,5 y 15 mA, respectivamente. La de 400 Ω da el mayor valor que cumple el límite. También puedes comparar los tres cocientes sin calcular el umbral.</p></details>
+
+<p><strong>Pon el modelo a prueba.</strong> Dos lecturas sintéticas de una pieza desconocida son 3 V con 10 mA y 6 V con 15 mA. ¿Qué resistencia deducirías de cada par? ¿Tiene sentido usar una sola recta para predecir una tercera lectura?</p>
+<details><summary>Examinar el supuesto</summary><p>El primer par equivale a 300 Ω y el segundo a 400 Ω. Los pares exactos del ejemplo son incompatibles con una resistencia constante. Con medidas físicas habría que comprobar tolerancias, temperatura y conexiones antes de atribuir la diferencia al material. El simulador calcula la ley introducida; hacer coincidir sus resultados con la fórmula comprueba el cálculo, no el comportamiento de una pieza real.</p></details></div><div class="lab-guide-section"><h4>Si algo no cuadra</h4><p>Si obtuviste 0,015 mA en vez de 15 mA, mira las unidades: voltios divididos por ohmios dan amperios. Multiplica por 1000 para expresar ese mismo flujo en mA. Si al cambiar la resistencia ves la misma corriente, compara también los voltajes. Si el mando no responde, usa la tabla de valores del apartado anterior y calcula el punto a mano.</p></div><div class="lab-guide-section"><h4>Comprueba qué recuerdas</h4><p><strong>Recuperación a las 48 a 72 horas.</strong> Sin releer la unidad, una fuente de 8 V produce 40 mA. Deduce la resistencia. Predice una segunda medida a 4 V si la pieza es óhmica y di qué resultado te haría revisar ese supuesto.</p>
+<details><summary>Revisar después de intentarlo</summary><p>8 / 0,040 = 200 Ω. A 4 V deben circular 0,020 A, o 20 mA. Si en las mismas condiciones la lectura fiable fuera 10 mA, esa segunda medida correspondería a 400 Ω. Un único valor fijo no explicaría ambos pares.</p></details></div></article>
+    </section>
+    <section id="next-steps"><h2>Para seguir</h2>
+<ul>
+<li>Dibuja dos puntos más para un resistor de 600 Ω. Predice el tercero en papel y compáralo con la simulación.</li>
+<li>Explora el visual «Ley de Ohm» de PhET, en las referencias. Compara cómo representa cada magnitud con los mandos y la gráfica de esta unidad.</li>
+</ul>
+    </section>
+    <section id="glossary"><h2>Glosario</h2>
+<dl><dt>Amperio (A)</dt><dd>Unidad de corriente eléctrica; un amperio equivale a 1000 miliamperios.</dd><dt>Corriente (I)</dt><dd>Carga que atraviesa una sección del circuito por unidad de tiempo.</dd><dt>Miliamperio (mA)</dt><dd>Milésima parte de un amperio.</dd><dt>Ohmio (Ω)</dt><dd>Unidad de resistencia; un ohmio equivale a un voltio por amperio.</dd><dt>Resistencia (R)</dt><dd>Razón entre voltaje y corriente en el modelo óhmico.</dd><dt>Resistor</dt><dd>Componente utilizado para introducir resistencia en un circuito.</dd><dt>Voltaje (V)</dt><dd>Diferencia de potencial eléctrico entre dos puntos.</dd><dt>Voltio (V)</dt><dd>Unidad de voltaje.</dd></dl>
+    </section>
+    <section id="references"><h2>Referencias</h2>
+<ol>
+<li><a href="https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law">OpenStax · University Physics, volumen 2, sección 9.4</a>. Relación óhmica y límites de aplicación.</li>
+<li><a href="https://phet.colorado.edu/es/simulations/ohms-law">PhET Interactive Simulations · Ley de Ohm</a>. Simulación adicional para variar voltaje y resistencia.</li>
+</ol>
+    </section>
+  </main>
+</div>
+<script type="text/plain" id="licencia-plantilla">                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</script><script>(() => {
+  const el = id => document.getElementById(id);
+  const panel = el("panel");
+  const pregunta = el("pregunta");
+  const voltaje = el("voltaje");
+  const resistencia = el("resistencia");
+  const formato = new Intl.NumberFormat("es", { maximumFractionDigits: 2 });
+  function dibujar() {
+    const v = Number(voltaje.value);
+    const r = Number(resistencia.value);
+    const i = 1000 * v / r;
+    const x = 47 + 250 * v / 12;
+    const y = 146 - 122 * i / 60;
+    const yAlFinal = 146 - 122 * (12000 / r) / 60;
+    el("voltaje-valor").textContent = v + " V";
+    el("resistencia-valor").textContent = r + " Ω";
+    voltaje.setAttribute("aria-valuetext", v + " voltios");
+    resistencia.setAttribute("aria-valuetext", r + " ohmios");
+    el("corriente").textContent = formato.format(i) + " mA";
+    el("recta").setAttribute("d", "M47 146 L297 " + yAlFinal);
+    el("guias").setAttribute("d", "M47 " + y + " H" + x + " V146");
+    el("punto").setAttribute("cx", x);
+    el("punto").setAttribute("cy", y);
+    el("lectura").textContent = "El punto muestra " + v + " V y " + formato.format(i) + " mA en la recta de " + r + " Ω.";
+  }
+  const razones = {
+    menor: "Así es. Con el voltaje fijo, duplicar la resistencia reduce la corriente de 30 a 15 mA.",
+    igual: "Compara los cocientes. A 6 V, 6/200 da 0,030 A y 6/400 da 0,015 A. Para conservar los 30 mA con 400 Ω también habría que duplicar el voltaje.",
+    mayor: "La resistencia está en el denominador. A voltaje fijo, duplicarla reduce la corriente de 30 a 15 mA. Observa la recta de 400 Ω y luego prueba con 200 Ω."
+  };
+  pregunta.addEventListener("click", e => {
+    const choice = e.target.dataset.choice;
+    if (!Object.hasOwn(razones, choice)) return;
+    el("feedback").textContent = razones[choice];
+    panel.hidden = false;
+    pregunta.hidden = true;
+    dibujar();
+    voltaje.focus({preventScroll:true});
+  });
+  el("reiniciar").addEventListener("click", () => {
+    voltaje.value = "6"; resistencia.value = "400";
+    panel.hidden = true; pregunta.hidden = false;
+    el("feedback").textContent = "";
+    pregunta.querySelector("button").focus();
+  });
+  voltaje.addEventListener("input", dibujar);
+  resistencia.addEventListener("input", dibujar);
+  el("simulador").hidden = false;
+})();
+</script></body>
+</html>
